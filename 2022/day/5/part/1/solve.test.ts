@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
     [D]    
 [N] [C]    
@@ -14,5 +14,5 @@ move 3 from 1 to 3
 move 2 from 2 to 1
 move 1 from 1 to 2`;
 
-  assertEquals(solve(input), "CMZ");
+  assert.equal(solve(input), "CMZ");
 });

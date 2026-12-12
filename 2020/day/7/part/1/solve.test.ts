@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 light red bags contain 1 bright white bag, 2 muted yellow bags.
 dark orange bags contain 3 bright white bags, 4 muted yellow bags.
@@ -14,5 +14,5 @@ vibrant plum bags contain 5 faded blue bags, 6 dotted black bags.
 faded blue bags contain no other bags.
 dotted black bags contain no other bags.`;
 
-  assertEquals(solve(input), 4);
+  assert.equal(solve(input), 4);
 });

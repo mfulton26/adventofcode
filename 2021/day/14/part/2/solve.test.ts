@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 NNCB
 
@@ -23,5 +23,5 @@ BC -> B
 CC -> N
 CN -> C`;
 
-  assertEquals(solve(input), 2188189693529);
+  assert.equal(solve(input), 2188189693529);
 });

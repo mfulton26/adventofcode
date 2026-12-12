@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 Tile 2311:
 ..##.#..#.
@@ -112,5 +112,5 @@ Tile 3079:
 ..#.......
 ..#.###...`;
 
-  assertEquals(solve(input), 273);
+  assert.equal(solve(input), 273);
 });

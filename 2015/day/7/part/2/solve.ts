@@ -10,7 +10,7 @@ export default function solve(input: string) {
 }
 
 export function parseInstructions(text: string) {
-  const parse = <Record<string, (words: string[]) => [string, Wire]>> {
+  const parse = {
     "AND": ([a, , b, , destination]) => {
       return [destination, (signals) => signals.get(a) & signals.get(b)];
     },
@@ -29,7 +29,7 @@ export function parseInstructions(text: string) {
     default: ([source, , destination]) => {
       return [destination, (signals) => signals.get(source)];
     },
-  };
+  } satisfies Record<string, (words: string[]) => [string, Wire]>;
 
   function parseInstructionEntry(line: string) {
     const words = line.split(" ");

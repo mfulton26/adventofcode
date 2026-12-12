@@ -1,6 +1,6 @@
-import calculateManhattanDistance from "@lib/calculateManhattanDistance.ts";
-import Range from "@lib/Range.ts";
-import RangeSet from "@lib/RangeSet.ts";
+import calculateManhattanDistance from "#lib/calculateManhattanDistance.ts";
+import Range from "#lib/Range.ts";
+import RangeSet from "#lib/RangeSet.ts";
 import { parseReports } from "../../reports.ts";
 
 export default function solve(input: string, { y = 2000000 } = {}) {

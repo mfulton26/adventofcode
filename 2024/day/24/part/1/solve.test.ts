@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 x00: 1
 x01: 1
@@ -15,10 +15,10 @@ x00 AND y00 -> z00
 x01 XOR y01 -> z01
 x02 OR y02 -> z02`;
 
-  assertEquals(solve(input), 4);
+  assert.equal(solve(input), 4);
 });
 
-Deno.test("larger example", () => {
+test("larger example", () => {
   const input = `\
 x00: 1
 x01: 0
@@ -68,5 +68,5 @@ hwm AND bqk -> z03
 tgd XOR rvg -> z12
 tnw OR pbm -> gnj`;
 
-  assertEquals(solve(input), 2024);
+  assert.equal(solve(input), 2024);
 });

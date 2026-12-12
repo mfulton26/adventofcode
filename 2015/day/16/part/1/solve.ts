@@ -23,7 +23,7 @@ function giftGivingSue(
 ) {
   return compounds.every(([key, value]) => value === giftGivingSue.known[key]);
 }
-giftGivingSue.known = <Record<string, number>> {
+giftGivingSue.known = {
   children: 3,
   cats: 7,
   samoyeds: 2,
@@ -34,4 +34,4 @@ giftGivingSue.known = <Record<string, number>> {
   trees: 3,
   cars: 2,
   perfumes: 1,
-};
+} as Record<string, number>;

@@ -25,7 +25,7 @@ function toOutputValue([patterns, outputValuePatterns]: Set<string>[][]) {
 
 function identifyDigitPatterns(patterns: Set<string>[]) {
   const digits: Set<string>[] = Array.from({ length: 10 });
-  const patternsBySize = digits.map(() => <Set<string>[]> []);
+  const patternsBySize = digits.map(() => [] as Set<string>[]);
   for (const pattern of patterns) patternsBySize[pattern.size].push(pattern);
   ({ 2: [digits[1]], 3: [digits[7]], 4: [digits[4]], 7: [digits[8]] } =
     patternsBySize);

@@ -1,18 +1,18 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("first example", () => {
+test("first example", () => {
   const input = `\
 AAAA
 BBCD
 BBCC
 EEEC`;
 
-  assertEquals(solve(input), 140);
+  assert.equal(solve(input), 140);
 });
 
-Deno.test("second example", () => {
+test("second example", () => {
   const input = `\
 OOOOO
 OXOXO
@@ -20,10 +20,10 @@ OOOOO
 OXOXO
 OOOOO`;
 
-  assertEquals(solve(input), 772);
+  assert.equal(solve(input), 772);
 });
 
-Deno.test("larger example", () => {
+test("larger example", () => {
   const input = `\
 RRRRIICCFF
 RRRRIICCCF
@@ -36,5 +36,5 @@ MIIIIIJJEE
 MIIISIJEEE
 MMMISSJEEE`;
 
-  assertEquals(solve(input), 1930);
+  assert.equal(solve(input), 1930);
 });

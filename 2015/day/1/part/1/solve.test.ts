@@ -1,17 +1,17 @@
+import assert from "node:assert/strict";
+import { test, type TestContext } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
+const expect = (expected: number) => ({ name: input }: TestContext) => {
+  assert.equal(solve(input), expected);
+};
 
-Deno.test.each([
-  { input: "(())", expected: 0 },
-  { input: "()()", expected: 0 },
-  { input: "(((", expected: 3 },
-  { input: "(()(()(", expected: 3 },
-  { input: "))(((((", expected: 3 },
-  { input: "())", expected: -1 },
-  { input: "))(", expected: -1 },
-  { input: ")))", expected: -3 },
-  { input: ")())())", expected: -3 },
-])("$input", ({ input, expected }) => {
-  assertEquals(solve(input), expected);
-});
+test("(())", expect(0));
+test("()()", expect(0));
+test("(((", expect(3));
+test("(()(()(", expect(3));
+test("))(((((", expect(3));
+test("())", expect(-1));
+test("))(", expect(-1));
+test(")))", expect(-3));
+test(")())())", expect(-3));

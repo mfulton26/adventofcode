@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 5,4
 4,2
@@ -30,5 +30,5 @@ Deno.test("example", () => {
 1,6
 2,0`;
 
-  assertEquals(solve(input, { size: 7, bytes: 12 }), 22);
+  assert.equal(solve(input, { size: 7, bytes: 12 }), 22);
 });

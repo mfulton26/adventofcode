@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 jqt: rhn xhk nvd
 rsh: frs pzl lsr
@@ -18,5 +18,5 @@ lsr: lhk
 rzs: qnr cmg lsr rsh
 frs: qnr lhk lsr`;
 
-  assertEquals(solve(input), 54);
+  assert.equal(solve(input), 54);
 });

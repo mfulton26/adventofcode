@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 1163751742
 1381373672
@@ -15,5 +15,5 @@ Deno.test("example", () => {
 1293138521
 2311944581`;
 
-  assertEquals(solve(input), 40);
+  assert.equal(solve(input), 40);
 });

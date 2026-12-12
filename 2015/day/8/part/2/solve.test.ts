@@ -1,22 +1,22 @@
+import assert from "node:assert/strict";
+import { test, type TestContext } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
+const expect = <Expected>(expected: Expected) => ({ name: input }: TestContext) => {
+  assert.equal(solve(input), expected);
+};
 
-Deno.test.each([
-  { input: '""', expected: 6 - 2 },
-  { input: '"abc"', expected: 9 - 5 },
-  { input: '"aaa\\"aaa"', expected: 16 - 10 },
-  { input: '"\\x27"', expected: 11 - 6 },
-])("$input", ({ input, expected }) => {
-  assertEquals(solve(input), expected);
-});
+test('""', expect(6 - 2));
+test('"abc"', expect(9 - 5));
+test('"aaa\\"aaa"', expect(16 - 10));
+test('"\\x27"', expect(11 - 6));
 
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 ""
 "abc"
 "aaa\\"aaa"
 "\\x27"`;
 
-  assertEquals(solve(input), 19);
+  assert.equal(solve(input), 19);
 });

@@ -1,16 +1,16 @@
-import combinations from "@lib/combinations.ts";
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import combinations from "#lib/combinations.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("set.size === 3 && size === 2", () => {
-  assertEquals(
+test("set.size === 3 && size === 2", () => {
+  assert.deepEqual(
     [...combinations(new Set([1, 2, 3]), 2)],
     [new Set([1, 2]), new Set([1, 3]), new Set([2, 3])],
   );
 });
 
-Deno.test("set.size === 10 && size === 2", () => {
-  assertEquals(
+test("set.size === 10 && size === 2", () => {
+  assert.deepEqual(
     [...combinations(new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), 2)],
     [
       new Set([1, 2]),
@@ -62,15 +62,15 @@ Deno.test("set.size === 10 && size === 2", () => {
   );
 });
 
-Deno.test("set.size === 10 && size === 10", () => {
-  assertEquals(
+test("set.size === 10 && size === 10", () => {
+  assert.deepEqual(
     [...combinations(new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), 10)],
     [new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])],
   );
 });
 
-Deno.test("set.size === 11 && size === 10", () => {
-  assertEquals(
+test("set.size === 11 && size === 10", () => {
+  assert.deepEqual(
     [...combinations(new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]), 10)],
     [
       new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]),

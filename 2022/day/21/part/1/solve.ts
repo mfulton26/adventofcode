@@ -8,7 +8,7 @@ export default function solve(input: string) {
     /^(?<monkey>.+): (?:(?<number>\d+)|(?<a>.+?) (?<operator>[+\-*/]) (?<b>.+?))$/gm,
   ).reduce(
     (map, { groups: { monkey, number, a, operator, b } = {} }) =>
-      map.set(monkey, number ? +number : <Job> { a, operator, b }),
+      map.set(monkey, number ? +number : { a, operator, b } as Job),
     new Map<string, Job>(),
   );
   function buildExpr(monkey: string): string {

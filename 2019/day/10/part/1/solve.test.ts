@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example 1", () => {
+test("example 1", () => {
   const input = `\
 .#..#
 .....
@@ -10,10 +10,10 @@ Deno.test("example 1", () => {
 ....#
 ...##`;
 
-  assertEquals(solve(input), 8);
+  assert.equal(solve(input), 8);
 });
 
-Deno.test("example 2", () => {
+test("example 2", () => {
   const input = `\
 ......#.#.
 #..#.#....
@@ -26,10 +26,10 @@ Deno.test("example 2", () => {
 ##...#..#.
 .#....####`;
 
-  assertEquals(solve(input), 33);
+  assert.equal(solve(input), 33);
 });
 
-Deno.test("example 3", () => {
+test("example 3", () => {
   const input = `\
 #.#...#.#.
 .###....#.
@@ -42,10 +42,10 @@ Deno.test("example 3", () => {
 ......#...
 .####.###.`;
 
-  assertEquals(solve(input), 35);
+  assert.equal(solve(input), 35);
 });
 
-Deno.test("example 4", () => {
+test("example 4", () => {
   const input = `\
 .#..#..###
 ####.###.#
@@ -58,10 +58,10 @@ Deno.test("example 4", () => {
 .##...##.#
 .....#.#..`;
 
-  assertEquals(solve(input), 41);
+  assert.equal(solve(input), 41);
 });
 
-Deno.test("example 5", () => {
+test("example 5", () => {
   const input = `\
 .#..##.###...#######
 ##.############..##.
@@ -84,5 +84,5 @@ Deno.test("example 5", () => {
 #.#.#.#####.####.###
 ###.##.####.##.#..##`;
 
-  assertEquals(solve(input), 210);
+  assert.equal(solve(input), 210);
 });

@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 [1518-11-01 00:00] Guard #10 begins shift
 [1518-11-01 00:05] falls asleep
@@ -22,5 +22,5 @@ Deno.test("example", () => {
 [1518-11-05 00:45] falls asleep
 [1518-11-05 00:55] wakes up`;
 
-  assertEquals(solve(input), 240);
+  assert.equal(solve(input), 240);
 });

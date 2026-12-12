@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example RL", () => {
+test("example RL", () => {
   const input = `\
 RL
 
@@ -14,10 +14,10 @@ EEE = (EEE, EEE)
 GGG = (GGG, GGG)
 ZZZ = (ZZZ, ZZZ)`;
 
-  assertEquals(solve(input), 2);
+  assert.equal(solve(input), 2);
 });
 
-Deno.test("example LLR", () => {
+test("example LLR", () => {
   const input = `\
 LLR
 
@@ -25,5 +25,5 @@ AAA = (BBB, BBB)
 BBB = (AAA, ZZZ)
 ZZZ = (ZZZ, ZZZ)`;
 
-  assertEquals(solve(input), 6);
+  assert.equal(solve(input), 6);
 });

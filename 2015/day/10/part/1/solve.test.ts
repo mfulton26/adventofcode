@@ -1,13 +1,15 @@
+import assert from "node:assert/strict";
+import { test, type TestContext } from "node:test";
 import { lookAndSay } from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
+test("lookAndSay", async (t) => {
+  const expect = (expected: string) => ({ name: sequence }: TestContext) => {
+    assert.equal(lookAndSay(sequence), expected);
+  };
 
-Deno.test.each([
-  { input: "1", expected: "11" },
-  { input: "11", expected: "21" },
-  { input: "21", expected: "1211" },
-  { input: "1211", expected: "111221" },
-  { input: "111221", expected: "312211" },
-])("lookAndSay $input", ({ input, expected }) => {
-  assertEquals(lookAndSay(input), expected);
+  await t.test("1", expect("11"));
+  await t.test("11", expect("21"));
+  await t.test("21", expect("1211"));
+  await t.test("1211", expect("111221"));
+  await t.test("111221", expect("312211"));
 });

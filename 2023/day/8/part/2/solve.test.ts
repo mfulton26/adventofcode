@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 LR
 
@@ -15,5 +15,5 @@ LR
 22Z = (22B, 22B)
 XXX = (XXX, XXX)`;
 
-  assertEquals(solve(input), 6);
+  assert.equal(solve(input), 6);
 });

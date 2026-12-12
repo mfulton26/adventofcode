@@ -1,4 +1,4 @@
-import { BinaryHeap } from "@std/data-structures/binary-heap";
+import BinaryHeap from "#lib/BinaryHeap.ts";
 
 type Vector = { x: number; y: number };
 type Direction = Vector & { c: number };

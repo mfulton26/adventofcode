@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 swap position 4 with position 0
 swap letter d with letter b
@@ -13,5 +13,5 @@ move position 3 to position 0
 rotate based on position of letter b
 rotate based on position of letter d`;
 
-  assertEquals(solve(input, { password: "decab" }), "abcde");
+  assert.equal(solve(input, { password: "decab" }), "abcde");
 });

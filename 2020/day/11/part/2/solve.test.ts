@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 L.LL.LL.LL
 LLLLLLL.LL
@@ -15,5 +15,5 @@ LLLLLLLLLL
 L.LLLLLL.L
 L.LLLLL.LL`;
 
-  assertEquals(solve(input), 26);
+  assert.equal(solve(input), 26);
 });

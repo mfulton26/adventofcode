@@ -1,6 +1,5 @@
-/// <reference lib="deno.worker" />
-
-import { getSolveFn } from "@lib/harness.ts";
+import { parentPort } from "node:worker_threads";
+import { getSolveFn } from "#lib/harness.ts";
 
 export interface InputData {
   input: string;
@@ -12,17 +11,20 @@ export interface OutputData {
   value: unknown;
 }
 
-self.onmessage = async (
-  { data: { input, moduleName } }: MessageEvent<InputData>,
-) => {
+const port = parentPort;
+if (port === null) {
+  throw new Error("worker must be started as a worker thread");
+}
+
+port.on("message", async ({ input, moduleName }: InputData) => {
   try {
     const solve = await getSolveFn(`.${moduleName}`);
     if (solve === undefined) {
       throw Error(`no default exported function found in ${moduleName}`);
     }
     const answer = await solve(input);
-    self.postMessage({ key: "answer", value: answer } satisfies OutputData);
+    port.postMessage({ key: "answer", value: answer } satisfies OutputData);
   } catch (error) {
-    self.postMessage({ key: "error", value: error } satisfies OutputData);
+    port.postMessage({ key: "error", value: error } satisfies OutputData);
   }
-};
+});

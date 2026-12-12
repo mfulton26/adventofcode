@@ -1,12 +1,12 @@
+import assert from "node:assert/strict";
+import { test, type TestContext } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
+const expect = (expected: number) => ({ name: input }: TestContext) => {
+  assert.equal(solve(input.replaceAll(", ", "\n")), expected);
+};
 
-Deno.test.each([
-  { input: "+1, -2, +3, +1", expected: 3 },
-  { input: "+1, +1, +1", expected: 3 },
-  { input: "+1, +1, -2", expected: 0 },
-  { input: "-1, -2, -3", expected: -6 },
-])("$input", ({ input, expected }) => {
-  assertEquals(solve(input.replaceAll(", ", "\n")), expected);
-});
+test("+1, -2, +3, +1", expect(3));
+test("+1, +1, +1", expect(3));
+test("+1, +1, -2", expect(0));
+test("-1, -2, -3", expect(-6));

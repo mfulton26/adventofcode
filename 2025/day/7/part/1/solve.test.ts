@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 .......S.......
 ...............
@@ -21,5 +21,5 @@ Deno.test("example", () => {
 .^.^.^.^.^...^.
 ...............`;
 
-  assertEquals(solve(input), 21);
+  assert.equal(solve(input), 21);
 });

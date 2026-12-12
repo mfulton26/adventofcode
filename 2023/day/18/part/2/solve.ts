@@ -13,7 +13,7 @@ export default function solve(input: string) {
     const direction = directions[+colorText.at(-1)! as 0 | 1 | 2 | 3];
     return { direction, amount };
   });
-  const vertices = <{ x: number; y: number }[]> [];
+  const vertices = [] as { x: number; y: number }[];
   let x = 0, y = 0;
   for (const { direction: d, amount } of plan) {
     x += amount * d.x, y += amount * d.y;

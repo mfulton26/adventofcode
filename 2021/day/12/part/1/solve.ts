@@ -5,7 +5,7 @@ export default function solve(input: string) {
     {
       path: "start",
       current: "start",
-      visited: <ReadonlySet<string>> new Set(),
+      visited: new Set() as ReadonlySet<string>,
     },
   ];
   while (stack.length) {
@@ -36,5 +36,5 @@ function parseConnections(text: string) {
     add(a, b);
     add(b, a);
   }
-  return <ReadonlyMap<string, readonly string[]>> result;
+  return result as ReadonlyMap<string, readonly string[]>;
 }

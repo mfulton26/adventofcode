@@ -1,0 +1,27 @@
+{
+  "name": "adventofcode",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "imports": {
+    "#lib/*": "./lib/*"
+  },
+  "scripts": {
+    "prepare": "cp -r :year/day/:day",
+    "serve": "node main.ts",
+    "solve": "node bin/aoc.ts solve",
+    "test": "node --test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "pretty-ms": "^9.3.1",
+    "z3-solver": "^5.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^6.0.3"
+  }
+}

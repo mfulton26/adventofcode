@@ -1,4 +1,4 @@
-import { BinaryHeap } from "@std/data-structures/binary-heap";
+import BinaryHeap from "#lib/BinaryHeap.ts";
 
 const directions = [
   { x: 0, y: 1 },

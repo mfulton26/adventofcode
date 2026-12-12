@@ -14,7 +14,7 @@ function parseTiles(text: string) {
     const image = imageLines.map((imageLine) =>
       Array.from(imageLine, (char) => char === "#")
     );
-    return <Tile> { id, image };
+    return { id, image } as Tile;
   });
 }
 
@@ -37,7 +37,7 @@ function assembleTiles(tiles: Tile[]) {
             (id) => id !== tileId,
           ),
         );
-        return { tiles, unusedIdSet, nextCoordinates: <Coordinate> [1, 0] };
+        return { tiles, unusedIdSet, nextCoordinates: [1, 0] as Coordinate };
       }),
   );
   while (stack.length) {
@@ -100,7 +100,7 @@ function findNextCoordinates(
 ) {
   x++;
   if (x === length) y++, x = 0;
-  return <Coordinate> [x, y];
+  return [x, y] as Coordinate;
 }
 
 function flipImage(image: boolean[][]) {

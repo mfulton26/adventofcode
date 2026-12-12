@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import { createSignals, parseInstructions } from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 123 -> x
 456 -> y
@@ -31,5 +31,5 @@ NOT y -> i`;
     "y": 456,
   };
 
-  assertEquals(actual, expected);
+  assert.deepEqual(actual, expected);
 });

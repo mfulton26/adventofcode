@@ -21,7 +21,7 @@ function parseAsteroids(text: string): [number, number][] {
 
 function findMonitoringStation(asteroids: [number, number][]) {
   let best = {
-    location: <[number, number] | undefined> undefined,
+    location: undefined as [number, number] | undefined,
     detections: new Map<number, Map<number, [number, number]>>(),
   };
   for (const location of asteroids) {

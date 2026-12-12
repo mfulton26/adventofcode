@@ -1,4 +1,4 @@
-import calculateEuclideanDistance from "@lib/calculateEuclideanDistance.ts";
+import calculateEuclideanDistance from "#lib/calculateEuclideanDistance.ts";
 
 export function calculateDistances(boxes: number[][]) {
   const distances = new Map<number, Set<(typeof boxes)[number]>>();

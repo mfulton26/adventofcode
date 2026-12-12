@@ -1,4 +1,4 @@
-import subsets from "@lib/subsets.ts";
+import subsets from "#lib/subsets.ts";
 
 type Opponent = {
   hitPoints: number;

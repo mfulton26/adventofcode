@@ -1,10 +1,10 @@
+import assert from "node:assert/strict";
+import { test, type TestContext } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
+const expect = (expected: number, { rows }: { rows: number }) => ({ name: input }: TestContext) => {
+  assert.equal(solve(input, { rows }), expected);
+};
 
-Deno.test.each([
-  { input: "..^^.", rows: 3, expected: 6 },
-  { input: ".^^.^.^^^^", rows: 10, expected: 38 },
-])("$input", ({ input, rows, expected }) => {
-  assertEquals(solve(input, { rows }), expected);
-});
+test("..^^.", expect(6, { rows: 3 }));
+test(".^^.^.^^^^", expect(38, { rows: 10 }));

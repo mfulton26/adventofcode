@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 root: pppw + sjmn
 dbpl: 5
@@ -20,5 +20,5 @@ lgvd: ljgn * ptdq
 drzm: hmdt - zczc
 hmdt: 32`;
 
-  assertEquals(solve(input), 152);
+  assert.deepEqual(solve(input), 152);
 });

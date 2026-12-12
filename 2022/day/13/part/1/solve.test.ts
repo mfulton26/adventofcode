@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 [1,1,3,1,1]
 [1,1,5,1,1]
@@ -28,5 +28,5 @@ Deno.test("example", () => {
 [1,[2,[3,[4,[5,6,7]]]],8,9]
 [1,[2,[3,[4,[5,6,0]]]],8,9]`;
 
-  assertEquals(solve(input), 13);
+  assert.equal(solve(input), 13);
 });

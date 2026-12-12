@@ -11,7 +11,7 @@ function parseNotes(text: string) {
     const [name, rhs] = line.split(": ");
     const ranges = rhs.split(" or ")
       .map((string) => string.split("-").map(Number));
-    return <Field> { name, ranges };
+    return { name, ranges } as Field;
   });
   const myTicket = myTicketLines.split("\n")[1].split(",").map(Number);
   const nearbyTickets = nearbyTicketLines.split("\n").slice(1)

@@ -1,13 +1,13 @@
+import assert from "node:assert/strict";
+import { test, type TestContext } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
+const expect = <Expected>(expected: Expected) => ({ name: input }: TestContext) => {
+  assert.equal(solve(input), expected);
+};
 
-Deno.test.each([
-  { input: "mjqjpqmgbljsphdztnvjfqwrcgsmlb", expected: 7 },
-  { input: "bvwbjplbgvbhsrlpgdmjqwftvncz", expected: 5 },
-  { input: "nppdvjthqldpwncqszvftbrmjlhg", expected: 6 },
-  { input: "nznrnfrfntjfmvfwmzdfjlvtqnbhcprsg", expected: 10 },
-  { input: "zcfzfwzzqfrljwzlrfnpqdbhtmscgvjw", expected: 11 },
-])("$input", ({ input, expected }) => {
-  assertEquals(solve(input), expected);
-});
+test("mjqjpqmgbljsphdztnvjfqwrcgsmlb", expect(7));
+test("bvwbjplbgvbhsrlpgdmjqwftvncz", expect(5));
+test("nppdvjthqldpwncqszvftbrmjlhg", expect(6));
+test("nznrnfrfntjfmvfwmzdfjlvtqnbhcprsg", expect(10));
+test("zcfzfwzzqfrljwzlrfnpqdbhtmscgvjw", expect(11));

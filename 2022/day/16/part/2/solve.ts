@@ -1,4 +1,4 @@
-import subsets from "@lib/subsets.ts";
+import subsets from "#lib/subsets.ts";
 
 type ValueGraph = ReturnType<typeof parseFlowRateGraph>;
 type Distances = ReturnType<typeof computeDistances>;

@@ -1,22 +1,19 @@
+import assert from "node:assert/strict";
+import { test, type TestContext } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
+const expect = <Expected>(expected: Expected) => ({ name: input }: TestContext) => {
+  assert.equal(solve(input), expected);
+};
 
-Deno.test.each([
-  { input: "[[1,2],[[3,4],5]]", expected: 143 },
-  { input: "[[[[0,7],4],[[7,8],[6,0]]],[8,1]]", expected: 1384 },
-  { input: "[[[[1,1],[2,2]],[3,3]],[4,4]]", expected: 445 },
-  { input: "[[[[3,0],[5,3]],[4,4]],[5,5]]", expected: 791 },
-  { input: "[[[[5,0],[7,4]],[5,5]],[6,6]]", expected: 1137 },
-  {
-    input: "[[[[8,7],[7,7]],[[8,6],[7,7]]],[[[0,7],[6,6]],[8,7]]]",
-    expected: 3488,
-  },
-])("$input", ({ input, expected }) => {
-  assertEquals(solve(input), expected);
-});
+test("[[1,2],[[3,4],5]]", expect(143));
+test("[[[[0,7],4],[[7,8],[6,0]]],[8,1]]", expect(1384));
+test("[[[[1,1],[2,2]],[3,3]],[4,4]]", expect(445));
+test("[[[[3,0],[5,3]],[4,4]],[5,5]]", expect(791));
+test("[[[[5,0],[7,4]],[5,5]],[6,6]]", expect(1137));
+test("[[[[8,7],[7,7]],[[8,6],[7,7]]],[[[0,7],[6,6]],[8,7]]]", expect(3488));
 
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 [[[0,[5,8]],[[1,7],[9,6]]],[[4,[1,2]],[[1,4],2]]]
 [[[5,[2,8]],4],[5,[[9,9],0]]]
@@ -29,5 +26,5 @@ Deno.test("example", () => {
 [[2,[[7,7],7]],[[5,8],[[9,3],[0,2]]]]
 [[[[5,2],5],[8,[3,7]]],[[5,[7,5]],[4,4]]]`;
 
-  assertEquals(solve(input), 4140);
+  assert.equal(solve(input), 4140);
 });

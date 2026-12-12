@@ -1,4 +1,4 @@
-import mod from "@lib/mod.ts";
+import mod from "#lib/mod.ts";
 import { parseRotations } from "../../rotations.ts";
 
 export default function solve(input: string) {

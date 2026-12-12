@@ -1,18 +1,18 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("first example", () => {
+test("first example", () => {
   const input = `\
 AAAA
 BBCD
 BBCC
 EEEC`;
 
-  assertEquals(solve(input), 80);
+  assert.equal(solve(input), 80);
 });
 
-Deno.test("second example", () => {
+test("second example", () => {
   const input = `\
 OOOOO
 OXOXO
@@ -20,10 +20,10 @@ OOOOO
 OXOXO
 OOOOO`;
 
-  assertEquals(solve(input), 436);
+  assert.equal(solve(input), 436);
 });
 
-Deno.test("E-shaped region example", () => {
+test("E-shaped region example", () => {
   const input = `\
 EEEEE
 EXXXX
@@ -31,10 +31,10 @@ EEEEE
 EXXXX
 EEEEE`;
 
-  assertEquals(solve(input), 236);
+  assert.equal(solve(input), 236);
 });
 
-Deno.test("nested example", () => {
+test("nested example", () => {
   const input = `\
 AAAAAA
 AAABBA
@@ -43,10 +43,10 @@ ABBAAA
 ABBAAA
 AAAAAA`;
 
-  assertEquals(solve(input), 368);
+  assert.equal(solve(input), 368);
 });
 
-Deno.test("larger example", () => {
+test("larger example", () => {
   const input = `\
 RRRRIICCFF
 RRRRIICCCF
@@ -59,5 +59,5 @@ MIIIIIJJEE
 MIIISIJEEE
 MMMISSJEEE`;
 
-  assertEquals(solve(input), 1206);
+  assert.equal(solve(input), 1206);
 });

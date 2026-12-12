@@ -1,6 +1,6 @@
+import assert from "node:assert/strict";
+import { test, type TestContext } from "node:test";
 import solve from "./solve.ts";
-
-import { assertEquals } from "@std/assert";
 
 const input = `\
 ...........
@@ -16,14 +16,15 @@ const input = `\
 ...........`;
 
 /* couldn't get tests to work */
-Deno.test.each([
-  { steps: 6, expected: 16 },
-  { steps: 10, expected: 50 },
-  { steps: 50, expected: 1594 },
-  { steps: 100, expected: 6536 },
-  { steps: 500, expected: 167004 },
-  { steps: 1000, expected: 668697 },
-  { steps: 5000, expected: 16733044 },
-])("$steps", { ignore: true }, ({ steps, expected }) => {
-  assertEquals(solve(input, { steps }), expected);
-});
+const expect = (expected: number) => ({ name }: TestContext) => {
+  const steps = +name;
+  assert.equal(solve(input, { steps }), expected);
+};
+
+test.skip("6", expect(16));
+test.skip("10", expect(50));
+test.skip("50", expect(1594));
+test.skip("100", expect(6536));
+test.skip("500", expect(167004));
+test.skip("1000", expect(668697));
+test.skip("5000", expect(16733044));

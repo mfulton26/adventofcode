@@ -1,11 +1,11 @@
+import assert from "node:assert/strict";
+import { test, type TestContext } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test.each([
-  { input: "Hit Points: 13", expected: 173 + 53 },
-  { input: "Hit Points: 14", expected: 229 + 113 + 73 + 173 + 53 },
-])("$input", ({ input, expected }) => {
+const expect = (expected: number) => ({ name }: TestContext) => {
   const player = { hitPoints: 10, manaPoints: 250 };
-  assertEquals(solve(`${input}\nDamage: 8`, { player }), expected);
-});
+  assert.equal(solve(`${name}\nDamage: 8`, { player }), expected);
+};
+
+test("Hit Points: 13", expect(173 + 53));
+test("Hit Points: 14", expect(229 + 113 + 73 + 173 + 53));

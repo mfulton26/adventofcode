@@ -1,12 +1,12 @@
+import assert from "node:assert/strict";
+import { test, type TestContext } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
+const expect = <Expected>(expected: Expected) => ({ name: input }: TestContext) => {
+  assert.equal(solve(input), expected);
+};
 
-Deno.test.each([
-  { input: "1122", expected: 3 },
-  { input: "1111", expected: 4 },
-  { input: "1234", expected: 0 },
-  { input: "91212129", expected: 9 },
-])("$input", ({ input, expected }) => {
-  assertEquals(solve(input), expected);
-});
+test("1122", expect(3));
+test("1111", expect(4));
+test("1234", expect(0));
+test("91212129", expect(9));

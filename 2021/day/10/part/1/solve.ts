@@ -7,7 +7,7 @@ export default function solve(input: string) {
 }
 
 function findFirstIllegalCharacter(line: string) {
-  const stack = <("(" | "[" | "{" | "<")[]> [];
+  const stack = [] as ("(" | "[" | "{" | "<")[];
   for (const char of line) {
     switch (char) {
       case "(":

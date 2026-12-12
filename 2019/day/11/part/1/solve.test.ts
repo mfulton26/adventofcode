@@ -1,9 +1,9 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import { paintPanels } from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
-  assertEquals(
+test("example", () => {
+  assert.equal(
     paintPanels(function* instructions() {
       yield* [1, 0];
       yield* [0, 0];

@@ -16,7 +16,7 @@ export default function solve(
     turn: "player" as "boss" | "player",
     boss: { ...boss },
     player: { ...player },
-    effects: <Record<string, number>> { shield: 0, poison: 0, recharge: 0 },
+    effects: { shield: 0, poison: 0, recharge: 0 } as Record<string, number>,
     manaSpent: 0,
   }];
   const seen = new Set<string>();

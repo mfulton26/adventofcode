@@ -16,7 +16,7 @@ parseTileIdentifiers.regExp = /e|se|sw|w|nw|ne/g;
 function findFlippedTiles(tileIdentifiers: string[][]) {
   const result = new Map<string, Tile>();
   for (const tileIdentifier of tileIdentifiers) {
-    let tile = <Tile> [0, 0];
+    let tile = [0, 0] as Tile;
     for (const step of tileIdentifier) {
       tile = findFlippedTiles.stepFunctionsByStep[step](tile);
     }
@@ -26,11 +26,11 @@ function findFlippedTiles(tileIdentifiers: string[][]) {
   }
   return result;
 }
-findFlippedTiles.stepFunctionsByStep = <Record<string, (tile: Tile) => Tile>> {
+findFlippedTiles.stepFunctionsByStep = {
   e: ([x, y]) => [x + 1, y],
   se: ([x, y]) => [x + 0.5, y - 1],
   sw: ([x, y]) => [x - 0.5, y - 1],
   w: ([x, y]) => [x - 1, y],
   nw: ([x, y]) => [x - 0.5, y + 1],
   ne: ([x, y]) => [x + 0.5, y + 1],
-};
+} as Record<string, (tile: Tile) => Tile>;

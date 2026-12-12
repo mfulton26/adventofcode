@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 class: 0-1 or 4-19
 row: 0-5 or 8-19
@@ -16,5 +16,5 @@ nearby tickets:
 15,1,5
 5,14,9`;
 
-  assertEquals(solve(input, { "prefix": "" }), 1716);
+  assert.equal(solve(input, { "prefix": "" }), 1716);
 });

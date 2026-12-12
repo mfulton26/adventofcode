@@ -11,7 +11,7 @@ export default function solve(input: string) {
 }
 
 function findCompletion(line: string) {
-  const stack = <("(" | "[" | "{" | "<")[]> [];
+  const stack = [] as ("(" | "[" | "{" | "<")[];
   stackBuilding:
   for (const char of line) {
     switch (char) {

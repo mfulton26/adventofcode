@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 6,10
 0,14
@@ -26,5 +26,5 @@ Deno.test("example", () => {
 fold along y=7
 fold along x=5`;
 
-  assertEquals(solve(input), 17);
+  assert.equal(solve(input), 17);
 });

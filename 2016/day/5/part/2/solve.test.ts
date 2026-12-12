@@ -1,7 +1,7 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
-  assertEquals(solve("abc"), "05ace8e3");
+test("example", () => {
+  assert.equal(solve("abc"), "05ace8e3");
 });

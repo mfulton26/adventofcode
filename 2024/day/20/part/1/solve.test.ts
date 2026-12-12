@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import { findSavedTimeCountsByCheating, parseTrack } from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 ###############
 #...#...#.....#
@@ -22,7 +22,7 @@ Deno.test("example", () => {
 
   const track = parseTrack(input);
 
-  assertEquals(
+  assert.deepEqual(
     findSavedTimeCountsByCheating(track),
     new Map([
       [2, 14],

@@ -1,28 +1,38 @@
-import nerdamer from "nerdamer";
-import "nerdamer/Solve.js";
+import { init } from "z3-solver";
 
-type Operator = "+" | "-" | "*" | "/" | "=";
+type Operator = "+" | "-" | "*" | "/";
 type NumberJob = number;
 type OperationJob = { a: string; operator: Operator; b: string };
-type VariableJob = string;
-type Job = NumberJob | OperationJob | VariableJob;
+type Job = NumberJob | OperationJob;
 
-export default function solve(input: string) {
+export default async function solve(input: string) {
   const monkeyToJob = input.matchAll(
     /^(?<monkey>.+): (?:(?<number>\d+)|(?<a>.+?) (?<operator>[+\-*/]) (?<b>.+?))$/gm,
   ).reduce(
     (map, { groups: { monkey, number, a, operator, b } = {} }) =>
-      map.set(monkey, number ? +number : <Job> { a, operator, b }),
+      map.set(monkey, number ? +number : { a, operator, b } as Job),
     new Map<string, Job>(),
   );
-  (monkeyToJob.get("root") as OperationJob).operator = "=";
-  monkeyToJob.set("humn", "x");
-  function buildExpr(monkey: string): string {
-    const job = monkeyToJob.get(monkey);
-    if (job === undefined) throw new Error(`monkey ${monkey} not found`);
-    if (typeof job !== "object") return `${job}`;
-    return `(${buildExpr(job.a)}) ${job.operator} (${buildExpr(job.b)})`;
+  const root = monkeyToJob.get("root") as OperationJob;
+  const { Context } = await init();
+  const { Int, Solver } = new Context("aoc2022-day21");
+  const solver = new Solver();
+  const humn = Int.const("humn");
+  type Z3Int = typeof humn;
+  const cache = new Map([["humn", humn]]);
+  const mappers: Record<Operator, (a: Z3Int, b: Z3Int) => Z3Int> = {
+    "+": (a, b) => a.add(b),
+    "-": (a, b) => a.sub(b),
+    "*": (a, b) => a.mul(b),
+    "/": (a, b) => (solver.add(b.neq(0), a.mod(b).eq(0)), a.div(b)),
   }
-  const expression = buildExpr("root");
-  return Number(nerdamer(expression).solveFor("x"));
+  const build = (monkey: string): Z3Int =>
+    cache.getOrInsertComputed(monkey, () => {
+      const job = monkeyToJob.get(monkey)!;
+      if (typeof job === "number") return Int.val(job);
+      return mappers[job.operator](build(job.a), build(job.b));
+    });
+  solver.add(build(root.a).eq(build(root.b)));
+  if (await solver.check() !== "sat") throw new Error("No solution found");
+  return +solver.model().eval(humn);
 }

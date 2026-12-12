@@ -1,16 +1,16 @@
+import assert from "node:assert/strict";
+import { test, type TestContext } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
+const expect = <Expected>(expected: Expected) => ({ name: input }: TestContext) => {
+  assert.equal(solve(input), expected);
+};
 
-Deno.test.each([
-  { input: "[1,2,3]", expected: 6 },
-  { input: '{"a":2,"b":4}', expected: 6 },
-  { input: "[[[3]]]", expected: 3 },
-  { input: '{"a":{"b":4},"c":-1}', expected: 3 },
-  { input: '{"a":[-1,1]}', expected: 0 },
-  { input: '[-1,{"a":1}]', expected: 0 },
-  { input: "[]", expected: 0 },
-  { input: "{}", expected: 0 },
-])("$input", ({ input, expected }) => {
-  assertEquals(solve(input), expected);
-});
+test("[1,2,3]", expect(6));
+test('{"a":2,"b":4}', expect(6));
+test("[[[3]]]", expect(3));
+test('{"a":{"b":4},"c":-1}', expect(3));
+test('{"a":[-1,1]}', expect(0));
+test('[-1,{"a":1}]', expect(0));
+test("[]", expect(0));
+test("{}", expect(0));

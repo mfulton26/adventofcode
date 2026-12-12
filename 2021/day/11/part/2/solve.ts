@@ -1,8 +1,8 @@
 export default function solve(input: string) {
   const levels = input.split("\n").map((line) => Array.from(line, Number));
-  const points = <ReadonlyArray<readonly [number, number]>> (
+  const points = (
     levels.flatMap((row, y) => row.map((_, x) => [x, y] as const))
-  );
+  ) as ReadonlyArray<readonly [number, number]>;
   for (let step = 1;; step++) {
     const stack = points.slice();
     while (stack.length) {

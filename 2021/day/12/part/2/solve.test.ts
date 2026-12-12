@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example 1", () => {
+test("example 1", () => {
   const input = `\
 start-A
 start-b
@@ -12,10 +12,10 @@ b-d
 A-end
 b-end`;
 
-  assertEquals(solve(input), 36);
+  assert.equal(solve(input), 36);
 });
 
-Deno.test("example 2", () => {
+test("example 2", () => {
   const input = `\
 dc-end
 HN-start
@@ -28,10 +28,10 @@ kj-sa
 kj-HN
 kj-dc`;
 
-  assertEquals(solve(input), 103);
+  assert.equal(solve(input), 103);
 });
 
-Deno.test("example 3", () => {
+test("example 3", () => {
   const input = `\
 fs-end
 he-DX
@@ -52,5 +52,5 @@ zg-he
 pj-fs
 start-RW`;
 
-  assertEquals(solve(input), 3509);
+  assert.equal(solve(input), 3509);
 });

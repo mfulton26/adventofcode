@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 R 6 (#70c710)
 D 5 (#0dc571)
@@ -19,5 +19,5 @@ U 3 (#a77fa3)
 L 2 (#015232)
 U 2 (#7a21e3)`;
 
-  assertEquals(solve(input), 62);
+  assert.equal(solve(input), 62);
 });

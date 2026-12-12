@@ -1,4 +1,4 @@
-import directions, { Direction } from "./directions.ts";
+import directions, { type Direction } from "./directions.ts";
 
 const { north, south, east, west } = directions;
 

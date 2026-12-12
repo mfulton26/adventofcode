@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 00100
 11110
@@ -17,5 +17,5 @@ Deno.test("example", () => {
 00010
 01010`;
 
-  assertEquals(solve(input), 230);
+  assert.equal(solve(input), 230);
 });

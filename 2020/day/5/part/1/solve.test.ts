@@ -1,22 +1,24 @@
+import assert from "node:assert/strict";
+import { test, type TestContext } from "node:test";
 import solve, { toSeatId } from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
+test("toSeatId", async (t) => {
+  const expect = (expected: number) => ({ name: input }: TestContext) => {
+    assert.equal(toSeatId(input), expected);
+  };
 
-Deno.test.each([
-  { input: "FBFBBFFRLR", expected: 357 },
-  { input: "BFFFBBFRRR", expected: 567 },
-  { input: "FFFBBBFRRR", expected: 119 },
-  { input: "BBFFBBFRLL", expected: 820 },
-])("toSeatId $input", ({ input, expected }) => {
-  assertEquals(toSeatId(input), expected);
+  await t.test("FBFBBFFRLR", expect(357));
+  await t.test("BFFFBBFRRR", expect(567));
+  await t.test("FFFBBBFRRR", expect(119));
+  await t.test("BBFFBBFRLL", expect(820));
 });
 
-Deno.test("examples", () => {
+test("examples", () => {
   const input = `\
 FBFBBFFRLR
 BFFFBBFRRR
 FFFBBBFRRR
 BBFFBBFRLL`;
 
-  assertEquals(solve(input), 820);
+  assert.equal(solve(input), 820);
 });

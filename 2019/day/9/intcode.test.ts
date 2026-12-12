@@ -1,8 +1,8 @@
-import { assertEquals } from "@std/assert";
-
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import { createProgram } from "./intcode.ts";
 
-Deno.test("createProgram handles quine-style output", () => {
+test("createProgram handles quine-style output", () => {
   const memory = [
     109,
     1,
@@ -23,18 +23,18 @@ Deno.test("createProgram handles quine-style output", () => {
   ];
   const expected = [...memory];
 
-  assertEquals(createProgram(memory)().toArray(), expected);
+  assert.deepEqual(createProgram(memory)().toArray(), expected);
 });
 
-Deno.test("program supports relative mode output", () => {
+test("program supports relative mode output", () => {
   const memory = [104, 1125899906842624, 99];
 
-  assertEquals(createProgram(memory)().toArray(), [1125899906842624]);
+  assert.deepEqual(createProgram(memory)().toArray(), [1125899906842624]);
 });
 
-Deno.test("program writes to relative-address parameters", () => {
+test("program writes to relative-address parameters", () => {
   const memory = [109, 1, 203, 2, 204, 2, 99];
 
-  assertEquals(createProgram(memory)().toArray(), [0]);
-  assertEquals(memory[3], 0);
+  assert.deepEqual(createProgram(memory)().toArray(), [0]);
+  assert.equal(memory[3], 0);
 });

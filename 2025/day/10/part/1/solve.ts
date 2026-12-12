@@ -1,4 +1,4 @@
-import subsets from "@lib/subsets.ts";
+import subsets from "#lib/subsets.ts";
 import { parseManual } from "../../manuals.ts";
 
 export default function solve(input: string) {

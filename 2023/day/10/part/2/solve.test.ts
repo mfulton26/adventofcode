@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example 1", () => {
+test("example 1", () => {
   const input = `\
 ...........
 .S-------7.
@@ -14,10 +14,10 @@ Deno.test("example 1", () => {
 .L--J.L--J.
 ...........`;
 
-  assertEquals(solve(input), 4);
+  assert.equal(solve(input), 4);
 });
 
-Deno.test("example 2", () => {
+test("example 2", () => {
   const input = `\
 ..........
 .S------7.
@@ -29,10 +29,10 @@ Deno.test("example 2", () => {
 .L--JL--J.
 ..........`;
 
-  assertEquals(solve(input), 4);
+  assert.equal(solve(input), 4);
 });
 
-Deno.test("example 3", () => {
+test("example 3", () => {
   const input = `\
 .F----7F7F7F7F-7....
 .|F--7||||||||FJ....
@@ -45,10 +45,10 @@ L--J.L7...LJS7F-7L7.
 ....FJL-7.||.||||...
 ....L---J.LJ.LJLJ...`;
 
-  assertEquals(solve(input), 8);
+  assert.equal(solve(input), 8);
 });
 
-Deno.test("example 4", () => {
+test("example 4", () => {
   const input = `\
 FF7FSF7F7F7F7F7F---7
 L|LJ||||||||||||F--J
@@ -61,5 +61,5 @@ L---JF-JLJ.||-FJLJJ7
 L.L7LFJ|||||FJL7||LJ
 L7JLJL-JLJLJL--JLJ.L`;
 
-  assertEquals(solve(input), 10);
+  assert.equal(solve(input), 10);
 });

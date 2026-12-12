@@ -16,12 +16,12 @@ function parse(text: string) {
     return { name, rules };
   });
   const ratings = ratingsText.split("\n").map((line) =>
-    <Record<"x" | "m" | "a" | "s", number>> Object.fromEntries(
+    Object.fromEntries(
       line.slice(1, -1).split(",").map((word) => {
         const [key, valueText] = word.split("=");
         return [key, +valueText];
       }),
-    )
+    ) as Record<"x" | "m" | "a" | "s", number>
   );
   return { workflows, ratings };
 }

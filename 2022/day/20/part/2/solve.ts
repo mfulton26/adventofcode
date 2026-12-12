@@ -34,14 +34,14 @@ function findGroveCoordinates(nodes: Node<number>[]) {
 }
 
 export default function solve(input: string) {
-  const nodes = <Node<number>[]> input.split("\n")
+  const nodes = input.split("\n")
     .map(Number)
     .map((value) => ({ value }))
     .map((node, index, nodes) =>
       Object.assign(node, {
         previous: nodes[index === 0 ? nodes.length - 1 : index - 1],
         next: nodes[(index + 1) % nodes.length],
-      })
+      }) as Node<number>
     );
   for (const node of nodes) node.value *= 811589153;
   for (let n = 0; n < 10; n++) mix(nodes);

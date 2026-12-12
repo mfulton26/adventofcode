@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 eedadn
 drvtee
@@ -21,5 +21,5 @@ vrdear
 dvrsen
 enarar`;
 
-  assertEquals(solve(input), "advent");
+  assert.equal(solve(input), "advent");
 });

@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 px{a<2006:qkq,m>2090:A,rfg}
 pv{a>1716:R,A}
@@ -22,5 +22,5 @@ hdj{m>838:A,pv}
 {x=2461,m=1339,a=466,s=291}
 {x=2127,m=1623,a=2188,s=1013}`;
 
-  assertEquals(solve(input), 19114);
+  assert.equal(solve(input), 19114);
 });

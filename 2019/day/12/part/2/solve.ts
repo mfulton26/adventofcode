@@ -1,4 +1,4 @@
-import lcm from "@lib/lcm.ts";
+import lcm from "#lib/lcm.ts";
 import { parsePositions } from "../../positions.ts";
 
 export default function solve(input: string) {

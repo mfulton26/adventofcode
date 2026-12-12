@@ -1,4 +1,4 @@
-import { BinaryHeap } from "@std/data-structures/binary-heap";
+import BinaryHeap from "#lib/BinaryHeap.ts";
 
 export default function solve(input: string) {
   const map = input.split("\n").map((line) => [...line]);

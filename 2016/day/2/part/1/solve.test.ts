@@ -1,13 +1,13 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 ULL
 RRDDD
 LURDL
 UUUUD`;
 
-  assertEquals(solve(input), "1985");
+  assert.equal(solve(input), "1985");
 });

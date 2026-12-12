@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 Button A: X+94, Y+34
 Button B: X+22, Y+67
@@ -20,5 +20,5 @@ Button A: X+69, Y+23
 Button B: X+27, Y+71
 Prize: X=18641, Y=10279`;
 
-  assertEquals(solve(input, { offset: 0 }), 480);
+  assert.equal(solve(input, { offset: 0 }), 480);
 });

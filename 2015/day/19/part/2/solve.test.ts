@@ -1,11 +1,8 @@
+import assert from "node:assert/strict";
+import { test, type TestContext } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test.each([
-  { molecule: "HOH", expected: 3 },
-  { molecule: "HOHOHO", expected: 6 },
-])("$molecule", ({ molecule, expected }) => {
+const expect = (expected: number) => ({ name: molecule }: TestContext) => {
   const input = `\
 e => H
 e => O
@@ -15,5 +12,8 @@ O => HH
 
 ${molecule}`;
 
-  assertEquals(solve(input), expected);
-});
+  assert.equal(solve(input), expected);
+};
+
+test("HOH", expect(3));
+test("HOHOHO", expect(6));

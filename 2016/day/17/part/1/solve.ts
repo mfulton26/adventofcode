@@ -1,6 +1,6 @@
 type Node = { x: number; y: number; path: string; next?: Node };
 
-import md5 from "@lib/md5.ts";
+import md5 from "#lib/md5.ts";
 
 export default function solve(passcode: string) {
   const directions = [[0, -1], [0, 1], [-1, 0], [1, 0]] as const;

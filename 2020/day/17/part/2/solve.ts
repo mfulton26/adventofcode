@@ -11,7 +11,7 @@ export default function solve(input: string) {
 function parseActiveCells(text: string) {
   return text.split("\n").flatMap((line, y) =>
     [...line].flatMap((state, x) =>
-      state === "#" ? [<Coordinates> [x, y, 0, 0]] : []
+      state === "#" ? [[x, y, 0, 0] as Coordinates] : []
     )
   );
 }
@@ -39,7 +39,7 @@ function createConsiderations(activeCells: Coordinates[]) {
   );
   for (const [x, y, z, w] of activeCells) {
     for (const [dx, dy, dz, dw] of neighborDeltas) {
-      const cell = <Coordinates> [x + dx, y + dy, z + dz, w + dw];
+      const cell = [x + dx, y + dy, z + dz, w + dw] as Coordinates;
       const hash = `${cell}`;
       if (hashMap.has(hash)) continue;
       hashMap.set(hash, { cell, active: false });

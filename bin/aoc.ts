@@ -1,36 +1,45 @@
-#!/usr/bin/env -S deno run --allow-env=AOC_*,HOME,NODE_* --allow-read=$HOME/.aoc,.. --allow-write=$HOME/.aoc --allow-net=adventofcode.com --deny-env=*
+#!/usr/bin/env node
 
-import { parseArgs } from "@std/cli/parse-args";
-import { dirname, join } from "@std/path";
-import { walk } from "@std/fs";
-import { bold, gray, red } from "@std/fmt/colors";
+import { mkdir, lstat, readFile, readdir, writeFile } from "node:fs/promises";
+import { homedir } from "node:os";
+import { dirname, join } from "node:path";
+import { createInterface } from "node:readline/promises";
+import { styleText, parseArgs } from "node:util";
+import { Worker } from "node:worker_threads";
 
 import prettyMs from "pretty-ms";
 
-import { alphanumericalCompareFn } from "@lib/alphanumeric.ts";
-import { formatAnswer } from "@lib/harness.ts";
+import { alphanumericalCompareFn } from "#lib/alphanumeric.ts";
+import { formatAnswer } from "#lib/harness.ts";
 import type { InputData, OutputData } from "./worker.ts";
 
 const defaultBaseUrl = "https://adventofcode.com";
 
 if (import.meta.main) {
+  await main();
+}
+
+async function main() {
   const {
-    _: [command, ...args],
-    h,
-    help,
-    ["dot-letter-parsing"]: dotLetterParsing,
-  } = parseArgs(
-    Deno.args,
-    {
-      boolean: ["h", "help", "dot-letter-parsing"],
-      negatable: ["dot-letter-parsing"],
-      default: { ["dot-letter-parsing"]: true },
+    values: { h, help, ["dot-letter-parsing"]: dotLetterParsing },
+    positionals: [command, ...args],
+  } = parseArgs({
+    args: process.argv.slice(2),
+    options: {
+      h: { type: "boolean", short: "h" },
+      help: { type: "boolean" },
+      "dot-letter-parsing": {
+        type: "boolean",
+        default: true,
+        allowNegative: true,
+      },
     },
-  );
+    allowPositionals: true,
+  });
 
   if (h || help) {
     console.log(getHelp(command));
-    Deno.exit(0);
+    return;
   }
 
   try {
@@ -42,16 +51,16 @@ if (import.meta.main) {
         break;
       default:
         console.error(`Unrecognized subcommand: ${command}\n\n${getHelp()}`);
-        Deno.exit(1);
+        process.exitCode = 1;
     }
-  } catch (e) {
-    if (!(e instanceof Error)) throw e;
-    console.error(`${bold(red("error"))}: ${e.message}`);
-    Deno.exit(1);
+  } catch (error) {
+    if (!(error instanceof Error)) throw error;
+    console.error(`${styleText(["bold", "red"], "error")}: ${error.message}`);
+    process.exitCode = 1;
   }
 }
 
-function getHelp(command?: string | number) {
+function getHelp(command?: string) {
   switch (command) {
     case "solve":
       return `USAGE:
@@ -70,7 +79,7 @@ OPTIONS:
     default:
       return `USAGE:
     aoc <SUBCOMMAND>
-  
+
 OPTIONS:
     -h, --help
             Print help information
@@ -95,27 +104,23 @@ async function solve(
   { dotLetterParsing = true } = {},
 ) {
   const session = await getSession();
-  const cachePath = Deno.env.get("AOC_CACHE_DIR") ??
-    join(Deno.env.get("HOME")!, ".aoc", "cache");
+  const cachePath = process.env.AOC_CACHE_DIR ??
+    join(homedir(), ".aoc", "cache");
 
   const totalStart = performance.now();
   let solved = 0;
 
-  const moduleNames = <string[]> [];
+  const moduleNames: string[] = [];
   const groupsByModuleName = new Map<string, Record<string, string>>();
   for (const path of new Set(paths)) {
-    const fileInfo = await Deno.lstat(path);
+    const fileInfo = await lstat(path);
     for await (
-      const entry of fileInfo.isFile ? [{ path }] : walk(path, {
-        includeDirs: false,
-        match: [/solve\.(js|ts)$/],
-      })
+      const entry of fileInfo.isFile() ? [{ path }] : walk(path)
     ) {
       const moduleName = `./${entry.path}`;
-      // todo: replace with URLPattern
       const match = /(?<year>\d{4})\D+(?<day>\d{1,2})/.exec(entry.path);
       if (match?.groups === undefined) {
-        console.log(gray(`puzzle year and day not found in ${moduleName}`));
+        console.log(styleText("gray", `puzzle year and day not found in ${moduleName}`));
         continue;
       }
       moduleNames.push(moduleName);
@@ -128,58 +133,66 @@ async function solve(
   for (const moduleName of new Set(moduleNames)) {
     const { year, day } = groupsByModuleName.get(moduleName)!;
     const input = await getInput(year, day, session, cachePath);
-    const { href: workerUrl } = new URL("./worker.ts", import.meta.url);
-    const worker = new Worker(workerUrl, { type: "module" });
+    const worker = new Worker(new URL("./worker.ts", import.meta.url));
     try {
-      const { promise, resolve, reject } = Promise.withResolvers();
-      worker.onmessage = ({ data: { key, value } }: MessageEvent<OutputData>) =>
-        ({ answer: resolve, error: reject })[key](value);
-      worker.onerror = ({ error }) => reject(error);
-      worker.onmessageerror = (cause) =>
-        reject(new Error("failed to receive message from worker", { cause }));
-      console.log(gray(`running solve from ${moduleName}`));
+      const { promise, resolve, reject } = Promise.withResolvers<unknown>();
+      worker.on("message", ({ key, value }: OutputData) => {
+        if (key === "answer") resolve(value);
+        else reject(value);
+      });
+      worker.on("error", reject);
+      worker.on("messageerror", (cause) =>
+        reject(new Error("failed to receive message from worker", { cause }))
+      );
+      console.log(styleText("gray", `running solve from ${moduleName}`));
       worker.postMessage({ input, moduleName } satisfies InputData);
       const start = performance.now();
       const answer = await promise;
       const end = performance.now();
-      const duration = end - start;
       console.log(
         formatAnswer(answer, { dotLetterParsing }),
-        formatDuration(duration),
+        formatDuration(end - start),
       );
       if (answer !== undefined) solved++;
-    } catch (e) {
-      console.error(e);
+    } catch (error) {
+      console.error(error);
     } finally {
-      worker.terminate();
+      await worker.terminate();
     }
   }
 
-  const totalEnd = performance.now();
-  const totalDuration = totalEnd - totalStart;
+  console.log(`\n${solved} solved ${formatDuration(performance.now() - totalStart)}\n`);
+}
 
-  console.log(`\n${solved} solved ${formatDuration(totalDuration)}\n`);
+async function* walk(directory: string): AsyncGenerator<{ path: string }> {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) {
+      yield* walk(path);
+    } else if (entry.isFile() && /solve\.(js|ts)$/.test(entry.name)) {
+      yield { path };
+    }
+  }
 }
 
 async function getSession() {
-  const result = Deno.env.get("AOC_SESSION");
+  const result = process.env.AOC_SESSION;
   if (result !== undefined) return result;
-  const configPath = Deno.env.get("AOC_CONFIG_DIR") ??
-    join(Deno.env.get("HOME")!, ".aoc");
+  const configPath = process.env.AOC_CONFIG_DIR ?? join(homedir(), ".aoc");
   const sessionPath = join(configPath, "session");
   try {
-    return await Deno.readTextFile(sessionPath);
+    return await readFile(sessionPath, "utf8");
   } catch {
-    const result = prompt("session cookie value:");
-    if (result === null) {
-      console.error(
-        "A session cookie value is required for downloading puzzle inputs.",
-      );
-      Deno.exit(1);
+    const prompt = createInterface({ input: process.stdin, output: process.stdout });
+    let session: string;
+    try {
+      session = await prompt.question("session cookie value:");
+    } finally {
+      prompt.close();
     }
-    await Deno.mkdir(configPath, { recursive: true });
-    await Deno.writeTextFile(sessionPath, result);
-    return result;
+    await mkdir(configPath, { recursive: true });
+    await writeFile(sessionPath, session);
+    return session;
   }
 }
 
@@ -192,27 +205,30 @@ async function getInput(
   const inputPathname = `${year}/day/${day}/input`;
   const inputCachePath = join(cachePath, session, inputPathname);
   try {
-    return await Deno.readTextFile(inputCachePath);
+    return await readFile(inputCachePath, "utf8");
   } catch {
     const response = await fetch(
-      new URL(inputPathname, Deno.env.get("AOC_BASE_URL") ?? defaultBaseUrl),
+      new URL(inputPathname, process.env.AOC_BASE_URL ?? defaultBaseUrl),
       { headers: { cookie: `session=${session}` } },
     );
     const text = await response.text();
     if (!response.ok) throw new Error(text);
     const result = text.replaceAll(/^\n|\n$/g, "");
     try {
-      await Deno.mkdir(dirname(inputCachePath), { recursive: true });
-      await Deno.writeTextFile(inputCachePath, result);
-    } catch (e) {
-      console.warn("failed to cache input", e);
+      await mkdir(dirname(inputCachePath), { recursive: true });
+      await writeFile(inputCachePath, result);
+    } catch (error) {
+      console.warn("failed to cache input", error);
     }
     return result;
   }
 }
 
 function formatDuration(milliseconds: number) {
-  return gray(`(${prettyMs(milliseconds, formatDuration.prettyMsOptions)})`);
+  return styleText(
+    "gray",
+    `(${prettyMs(milliseconds, formatDuration.prettyMsOptions)})`,
+  );
 }
 formatDuration.prettyMsOptions = Object.freeze({
   formatSubMilliseconds: true,

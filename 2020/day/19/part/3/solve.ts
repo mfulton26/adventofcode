@@ -17,8 +17,8 @@ function parseRulesAndMessages(text: string) {
       const number = Number(lhs);
       const subRulesAlternatives = rhs
         .split(" | ")
-        .map((s) => s.split(" ").map((text) => <Alternative> JSON.parse(text)));
-      return [number, <Rule> { number, subRulesAlternatives }];
+        .map((s) => s.split(" ").map((text) => JSON.parse(text) as Alternative));
+      return [number, { number, subRulesAlternatives } as Rule];
     }),
   );
   const messages = messagesLines.split("\n");

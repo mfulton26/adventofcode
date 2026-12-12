@@ -1,8 +1,9 @@
-import { assertEquals } from "@std/assert";
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import { generateSecrets } from "./secrets.ts";
 
-Deno.test("example", () => {
-  assertEquals(generateSecrets(123, { limit: 10 }), [
+test("example", () => {
+  assert.deepEqual(generateSecrets(123, { limit: 10 }), [
     15887950,
     16495136,
     527345,

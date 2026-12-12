@@ -1,4 +1,4 @@
-import { BinaryHeap } from "@std/data-structures/binary-heap";
+import BinaryHeap from "#lib/BinaryHeap.ts";
 
 type Vector = { x: number; y: number };
 type Direction = Vector & { c: number };
@@ -16,7 +16,7 @@ export default function solve(input: string) {
   heap.push({ x: 0, y: 0, d: { x: 0, y: -1, c: 0 }, heatLoss: 0 });
   heap.push({ x: 0, y: 0, d: { x: 1, y: 0, c: 0 }, heatLoss: 0 });
   for (const { x, y, d, heatLoss } of heap.drain()) {
-    const directions = <Direction[]> [];
+    const directions = [] as Direction[];
     if (d.c >= 4) {
       directions.push({ x: -d.y, y: d.x, c: 1 }, { x: d.y, y: -d.x, c: 1 });
     }

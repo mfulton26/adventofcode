@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example 1", () => {
+test("example 1", () => {
   const input = `\
 broadcaster -> a, b, c
 %a -> b
@@ -10,10 +10,10 @@ broadcaster -> a, b, c
 %c -> inv
 &inv -> a`;
 
-  assertEquals(solve(input), 32000000);
+  assert.equal(solve(input), 32000000);
 });
 
-Deno.test("example 2", () => {
+test("example 2", () => {
   const input = `\
 broadcaster -> a
 %a -> inv, con
@@ -21,5 +21,5 @@ broadcaster -> a
 %b -> con
 &con -> output`;
 
-  assertEquals(solve(input), 11687500);
+  assert.equal(solve(input), 11687500);
 });

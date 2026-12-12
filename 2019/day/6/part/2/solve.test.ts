@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 COM)B
 B)C
@@ -18,5 +18,5 @@ K)L
 K)YOU
 I)SAN`;
 
-  assertEquals(solve(input), 4);
+  assert.equal(solve(input), 4);
 });

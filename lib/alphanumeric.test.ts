@@ -1,27 +1,37 @@
-import { alphanumericalCompareFn } from "@lib/alphanumeric.ts";
+import assert from "node:assert/strict";
+import type { TestContext } from "node:test";
+import { test } from "node:test";
+import { alphanumericalCompareFn } from "#lib/alphanumeric.ts";
 
-import { assertEquals } from "@std/assert";
+const expect = (expected: unknown) => ({ name }: TestContext) => {
+  const [a, b] = name.split(" vs. ");
+  assert.strictEqual(alphanumericalCompareFn(a, b), expected);
+};
 
-Deno.test.each([
-  { category: "alphabetical", a: "abc", b: "abc", expected: 0 },
-  { category: "alphabetical", a: "abc", b: "cba", expected: -1 },
-  { category: "alphabetical", a: "cba", b: "abc", expected: 1 },
-  { category: "numerical", a: "0", b: "0", expected: 0 },
-  { category: "numerical", a: "1", b: "1", expected: 0 },
-  { category: "numerical", a: "1", b: "10", expected: -1 },
-  { category: "numerical", a: "10", b: "1", expected: 1 },
-  { category: "numerical", a: "1", b: "11", expected: -1 },
-  { category: "numerical", a: "11", b: "1", expected: 1 },
-  { category: "numerical", a: "2", b: "10", expected: -1 },
-  { category: "numerical", a: "10", b: "2", expected: 1 },
-  { category: "alphanumerical", a: "abc123", b: "abc123", expected: 0 },
-  { category: "alphanumerical", a: "abc123", b: "123abc", expected: -1 },
-  { category: "alphanumerical", a: "123abc", b: "abc123", expected: 1 },
-  { category: "alphanumerical", a: "a1b2c3", b: "a1b2c3", expected: 0 },
-  { category: "alphanumerical", a: "a2", b: "a10", expected: -1 },
-  { category: "alphanumerical", a: "a10", b: "a2", expected: 1 },
-  { category: "alphanumerical", a: "1ab", b: "1ba", expected: -1 },
-  { category: "alphanumerical", a: "1ba", b: "1ab", expected: 1 },
-])('$category: "$a" vs. "$b"', ({ a, b, expected }) => {
-  assertEquals(alphanumericalCompareFn(a, b), expected);
+test("alphabetical", async (t) => {
+  await t.test("abc vs. abc", expect(0));
+  await t.test("abc vs. cba", expect(-1));
+  await t.test("cba vs. abc", expect(1));
+});
+
+test("numerical", async (t) => {
+  await t.test("0 vs. 0", expect(0));
+  await t.test("1 vs. 1", expect(0));
+  await t.test("1 vs. 10", expect(-1));
+  await t.test("10 vs. 1", expect(1));
+  await t.test("1 vs. 11", expect(-1));
+  await t.test("11 vs. 1", expect(1));
+  await t.test("2 vs. 10", expect(-1));
+  await t.test("10 vs. 2", expect(1));
+});
+
+test("alphanumerical", async (t) => {
+  await t.test("abc123 vs. abc123", expect(0));
+  await t.test("abc123 vs. 123abc", expect(-1));
+  await t.test("123abc vs. abc123", expect(1));
+  await t.test("a1b2c3 vs. a1b2c3", expect(0));
+  await t.test("a2 vs. a10", expect(-1));
+  await t.test("a10 vs. a2", expect(1));
+  await t.test("1ab vs. 1ba", expect(-1));
+  await t.test("1ba vs. 1ab", expect(1));
 });

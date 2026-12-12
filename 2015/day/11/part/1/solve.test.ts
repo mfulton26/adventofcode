@@ -1,18 +1,20 @@
+import assert from "node:assert/strict";
+import { test, type TestContext } from "node:test";
 import solve, { isValidPassword } from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
+test("isValidPassword", async (t) => {
+  const expect = (expected: boolean) => ({ name: string }: TestContext) => {
+    assert.equal(isValidPassword(string), expected);
+  };
 
-Deno.test.each([
-  { input: "hijklmmn", expected: false },
-  { input: "abbceffg", expected: false },
-  { input: "abbcegjk", expected: false },
-])("isValidPassword $input", ({ input, expected }) => {
-  assertEquals(isValidPassword(input), expected);
+  await t.test("hijklmmn", expect(false));
+  await t.test("abbceffg", expect(false));
+  await t.test("abbcegjk", expect(false));
 });
 
-Deno.test.each([
-  { input: "abcdefgh", expected: "abcdffaa" },
-  { input: "ghijklmn", expected: "ghjaabcc" },
-])("$input", ({ input, expected }) => {
-  assertEquals(solve(input), expected);
-});
+const expect = <Expected>(expected: Expected) => ({ name: input }: TestContext) => {
+  assert.equal(solve(input), expected);
+};
+
+test("abcdefgh", expect("abcdffaa"));
+test("ghijklmn", expect("ghjaabcc"));

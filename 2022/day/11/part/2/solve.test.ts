@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 Monkey 0:
   Starting items: 79, 98
@@ -32,5 +32,5 @@ Monkey 3:
     If true: throw to monkey 0
     If false: throw to monkey 1`;
 
-  assertEquals(solve(input), 2713310158);
+  assert.equal(solve(input), 2713310158);
 });

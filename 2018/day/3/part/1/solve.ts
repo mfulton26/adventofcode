@@ -1,4 +1,5 @@
 type ClaimSquare = (number | "X")[];
+type ClaimRect = { left: number; right: number; top: number; bottom: number };
 
 export default function solve(input: string) {
   const claims = parseClaims(input);
@@ -6,16 +7,16 @@ export default function solve(input: string) {
   return findCountOfConflictingClaimSquares(squares);
 }
 
-function parseClaims(text: string): Map<number, DOMRect> {
+function parseClaims(text: string): Map<number, ClaimRect> {
   return new Map(
     text.split("\n").map((line) => {
       const [, id, left, top, width, height] = line.split(/\D+/).map(Number);
-      return [id, new DOMRect(left, top, width, height)];
+      return [id, { left, right: left + width, top, bottom: top + height }];
     }),
   );
 }
 
-function transformClaimsToClaimSquares(claims: Map<number, DOMRect>) {
+function transformClaimsToClaimSquares(claims: Map<number, ClaimRect>) {
   const squares: ClaimSquare[] = Array.from(
     { length: 1000 },
     () => Array.from({ length: 1000 }),

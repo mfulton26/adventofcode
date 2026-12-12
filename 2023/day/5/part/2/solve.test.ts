@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 seeds: 79 14 55 13
 
@@ -38,5 +38,5 @@ humidity-to-location map:
 60 56 37
 56 93 4`;
 
-  assertEquals(solve(input), 46);
+  assert.equal(solve(input), 46);
 });

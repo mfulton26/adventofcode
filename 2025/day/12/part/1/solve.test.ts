@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 0:
 ###
@@ -40,5 +40,5 @@ Deno.test("example", () => {
 
   // the expected value should be 2 but I didn't implement actual packing logic
   // checking area is sufficient for the actual puzzle input
-  assertEquals(solve(input), 3);
+  assert.equal(solve(input), 3);
 });

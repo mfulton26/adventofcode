@@ -1,8 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import solve from "./solve.ts";
 
-import { assertEquals } from "@std/assert";
-
-Deno.test("example", () => {
+test("example", () => {
   const input = `\
 addx 15
 addx -11
@@ -151,5 +151,5 @@ noop
 noop
 noop`;
 
-  assertEquals(solve(input), 13140);
+  assert.equal(solve(input), 13140);
 });

@@ -1,4 +1,4 @@
-import { formatAnswer, getSolveFn } from "@lib/harness.ts";
+import { formatAnswer, getSolveFn } from "#lib/harness.ts";
 
 declare let document: { body: { innerText: string } };
 

@@ -1,4 +1,4 @@
-import { mincut } from "@graph-algorithm/minimum-cut";
+import minimumCutEdges from "#lib/minimumCut.ts";
 
 export default function solve(input: string) {
   const connections = input.split("\n").reduce((connections, line) => {
@@ -14,7 +14,7 @@ export default function solve(input: string) {
   {
     const edges = Array.from(connections)
       .flatMap(([u, nodes]) => Array.from(nodes).map((v) => [u, v] as const));
-    for (const [u, v] of mincut(edges)) connections.get(u)?.delete(v);
+    for (const [u, v] of minimumCutEdges(edges)) connections.get(u)?.delete(v);
   }
   const group = new Set<string>();
   const [[someNode]] = connections;
