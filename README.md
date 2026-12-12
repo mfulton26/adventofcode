@@ -16,42 +16,22 @@ running solve from ./2015/day/1/part/2/solve.ts
 
 ## Web
 
-```console
-% npm run serve
-
-> serve
-> node main.ts
-
-```
-
-Run the following in the [DevTools Console](https://devtools.chrome.com/console)
-while on a puzzle page (e.g.
-[Day 1 - Advent of Code 2015](https://adventofcode.com/2015/day/1)):
+Run the following in the [DevTools Console](https://devtools.chrome.com/console) while on a puzzle page (e.g. [Day 1 - Advent of Code 2015](https://adventofcode.com/2015/day/1)):
 
 ```js
-const { solve } = await import("http://localhost:3000/solver.js");
-await solve();
+import("https://mfulton26.github.io/adventofcode/solve.js");
 ```
 
-`solve()` supports some options:
+URL search parameters can also be specified:
 
-- `part: 1 | 2`: only run the solver for one part
+- `part: 1 | 2`: only solve a part
 
   ```js
-  await solve({ part: 2 });
+  import("https://mfulton26.github.io/adventofcode/solve.js?part=2");
   ```
 
 - `dotLetterParsing: false`: disable detection and parsing of dot-letter answers
 
   ```js
-  await solve({ dotLetterParsing: false });
+  import("https://mfulton26.github.io/adventofcode/solve.js?dotLetterParsing=false");
   ```
-
-## Development
-
-Run the test suite and type-check with:
-
-```sh
-npm test
-npm run typecheck
-```

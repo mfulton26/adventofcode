@@ -3,9 +3,9 @@ import { lstat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { join } from 'node:path';
 
-const solverCode = await (async () => {
+const solveCode = await (async () => {
   const { outputFiles: [{ text: code }] } = await build({
-    entryPoints: ["./www/solver.ts"],
+    entryPoints: ["./www/solve.ts"],
     bundle: true,
     write: false,
     format: "esm",
@@ -28,8 +28,8 @@ const urlPatterns = new Map<
   >
 >()
   .set(
-    new URLPattern({ pathname: "/solver.js" }),
-    () => ({ GET: () => solverCode }),
+    new URLPattern({ pathname: "/solve.js" }),
+    () => ({ GET: () => solveCode }),
   )
   .set(
     new URLPattern({ pathname: "/:year/day/:day/part/:part/solve.js" }),
@@ -107,5 +107,5 @@ const server = createServer(async (req, res) => {
 server.listen(3000, () => {
   const addr = server.address();
   const port = typeof addr === 'string' ? addr : addr?.port;
-  console.log(`Listening on http://localhost:${port}`);
+  console.log(`import("http://localhost:${port}/solve.js");`);
 });

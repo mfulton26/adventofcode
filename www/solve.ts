@@ -1,27 +1,21 @@
 import { formatAnswer, getSolveFn } from "#lib/harness.ts";
 
-declare let document: { body: { innerText: string } };
+const searchParams = new URLSearchParams(location.search);
+const parts = searchParams.getAll("part");
+const dotLetterParsing = searchParams.get("dotLetterParsing") !== "false";
 
 const pageURLPattern = new URLPattern({ pathname: "/:year/day/:day/*?" });
-
-export async function solve(
-  { part, dotLetterParsing = true }: {
-    part?: string | number;
-    dotLetterParsing?: boolean;
-  } = {},
-) {
-  const result = pageURLPattern.exec(location);
-  if (!result) {
-    throw new Error(
-      "current document is not recognized as a puzzle page or input page",
-    );
-  }
-  const { year, day } = result.pathname.groups as { year: string; day: string };
-  const parts = part ? [`${part}`] : day === "25" ? ["1"] : ["1", "2"];
-  const input = await getInput(year, day);
-  for (const part of parts) {
-    await solvePart(year, day, part, input, { dotLetterParsing });
-  }
+const result = pageURLPattern.exec(location);
+if (!result) {
+  throw new Error(
+    "current document is not recognized as a puzzle page or input page",
+  );
+}
+const { year, day } = result.pathname.groups as { year: string; day: string };
+const selectedParts = parts.length > 0 ? parts : day === "25" ? ["1"] : ["1", "2"];
+const input = await getInput(year, day);
+for (const part of selectedParts) {
+  await solvePart(year, day, part, input, { dotLetterParsing });
 }
 
 async function getInput(year: string, day: string) {

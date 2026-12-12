@@ -11,9 +11,9 @@ const rewriteLibImports = {
     build.onLoad({ filter: /\.ts$/ }, async (args) => {
       let contents = await readFile(args.path, "utf8");
 
-      // Account for www/solver.ts being moved to the root of dist/
+      // Account for www/solve.ts being moved to the root of dist/
       const outputDir =
-        args.path === path.resolve("www/solver.ts") ? process.cwd() : path.dirname(args.path);
+        args.path === path.resolve("www/solve.ts") ? process.cwd() : path.dirname(args.path);
 
       // Compute relative path from the file's final location to lib/
       let relLib = path.relative(outputDir, libDir).split(path.sep).join("/");
@@ -33,7 +33,7 @@ const rewriteLibImports = {
 const pattern = "{lib/**/*.ts,[0-9][0-9][0-9][0-9]/**/!(*.test).ts}";
 
 await build({
-  entryPoints: [{ in: "www/solver.ts", out: "solver" }, ...(await Array.fromAsync(glob(pattern)))],
+  entryPoints: [{ in: "www/solve.ts", out: "solve" }, ...(await Array.fromAsync(glob(pattern)))],
   outdir: "dist",
   bundle: false,
   format: "esm",
