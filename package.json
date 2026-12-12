@@ -9,7 +9,7 @@
     "#lib/*": "./lib/*"
   },
   "scripts": {
-    "prepare": "cp -r :year/day/:day",
+    "generate": "cp -r :year/day/:day",
     "serve": "node main.ts",
     "solve": "node bin/aoc.ts solve",
     "test": "node --test",
