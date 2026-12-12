@@ -1,5 +1,6 @@
 export function createProgram(memory: number[]) {
-  return function* (getInput = () => 0) {
+  return function* (inputs: Iterable<number> = []) {
+    const inputIterator = inputs[Symbol.iterator]();
     let ip = 0;
     let relativeBase = 0;
     function readParam(mode: number) {
@@ -33,7 +34,7 @@ export function createProgram(memory: number[]) {
           break;
         }
         case 3: {
-          writeParam(mode1, getInput() ?? 0);
+          writeParam(mode1, inputIterator.next().value ?? 0);
           break;
         }
         case 4: {
