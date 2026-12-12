@@ -9,6 +9,7 @@
     "#lib/*": "./lib/*"
   },
   "scripts": {
+    "build": "node build.js",
     "generate": "cp -r :year/day/:day",
     "serve": "node main.ts",
     "solve": "node bin/aoc.ts solve",
