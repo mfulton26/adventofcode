@@ -1,9 +1,9 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
 test("example", () => {
   const input = "2333133121414131402";
 
-  assert.equal(solve(input), 1928);
+  expect(solve(input)).toBe(1928);
 });

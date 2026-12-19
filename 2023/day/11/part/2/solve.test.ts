@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
 const input = `\
@@ -15,9 +15,9 @@ const input = `\
 #...#.....`;
 
 test("example 10x", () => {
-  assert.equal(solve(input, { multiplier: 10 }), 1030);
+  expect(solve(input, { multiplier: 10 })).toBe(1030);
 });
 
 test("example 100x", () => {
-  assert.equal(solve(input, { multiplier: 100 }), 8410);
+  expect(solve(input, { multiplier: 100 })).toBe(8410);
 });

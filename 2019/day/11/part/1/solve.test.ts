@@ -1,9 +1,9 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import { paintPanels } from "./solve.ts";
 
 test("example", () => {
-  assert.equal(
+  expect(
     paintPanels(function* instructions() {
       yield* [1, 0];
       yield* [0, 0];
@@ -13,6 +13,5 @@ test("example", () => {
       yield* [1, 0];
       yield* [1, 0];
     }).size,
-    6,
-  );
+  ).toBe(6);
 });

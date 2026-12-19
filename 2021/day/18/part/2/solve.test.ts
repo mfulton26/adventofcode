@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
 test("example", () => {
@@ -15,5 +15,5 @@ test("example", () => {
 [[2,[[7,7],7]],[[5,8],[[9,3],[0,2]]]]
 [[[[5,2],5],[8,[3,7]]],[[5,[7,5]],[4,4]]]`;
 
-  assert.equal(solve(input), 3993);
+  expect(solve(input)).toBe(3993);
 });

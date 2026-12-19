@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
 test("example", () => {
@@ -37,5 +37,5 @@ wh-qp
 tb-vc
 td-yn`;
 
-  assert.equal(solve(input), "co,de,ka,ta");
+  expect(solve(input)).toBe("co,de,ka,ta");
 });

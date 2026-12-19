@@ -1,10 +1,10 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
 test("example", () => {
   const input = `\
 10000`;
 
-  assert.equal(solve(input, { length: 20 }), "01100");
+  expect(solve(input, { length: 20 })).toBe("01100");
 });

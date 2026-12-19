@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
 test("example", async () => {
@@ -20,7 +20,7 @@ lgvd: ljgn * ptdq
 drzm: hmdt - zczc
 hmdt: 32`;
 
-  assert.equal(await solve(input), 301);
+  expect(await solve(input)).toBe(301);
 });
 
 test("solves for humn on the right side of subtraction", async () => {
@@ -31,7 +31,7 @@ rhs: 3
 ten: 10
 humn: 0`;
 
-  assert.equal(await solve(input), 7);
+  expect(await solve(input)).toBe(7);
 });
 
 test("solves for humn on the right side of division", async () => {
@@ -42,7 +42,7 @@ rhs: 2
 ten: 10
 humn: 1`;
 
-  assert.equal(await solve(input), 5);
+  expect(await solve(input)).toBe(5);
 });
 
 test("solves for humn on the left side of division", async () => {
@@ -53,5 +53,5 @@ rhs: 3
 two: 2
 humn: 0`;
 
-  assert.equal(await solve(input), 6);
+  expect(await solve(input)).toBe(6);
 });

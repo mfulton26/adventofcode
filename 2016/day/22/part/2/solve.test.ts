@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
 test("example", () => {
@@ -15,5 +15,5 @@ Filesystem            Size  Used  Avail  Use%
 /dev/grid/node-x2-y1    9T    8T     1T   88%
 /dev/grid/node-x2-y2    9T    6T     3T   66%`;
 
-  assert.equal(solve(input), 7);
+  expect(solve(input)).toBe(7);
 });

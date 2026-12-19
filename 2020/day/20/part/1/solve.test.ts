@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
 test("example", () => {
@@ -112,5 +112,5 @@ Tile 3079:
 ..#.......
 ..#.###...`;
 
-  assert.equal(solve(input), 20899048083289);
+  expect(solve(input)).toBe(20899048083289);
 });

@@ -1,37 +1,43 @@
-import assert from "node:assert/strict";
-import type { TestContext } from "node:test";
-import { test } from "node:test";
+import { describe, expect, test } from "vite-plus/test";
+
 import { alphanumericalCompareFn } from "#lib/alphanumeric.ts";
 
-const expect = (expected: unknown) => ({ name }: TestContext) => {
-  const [a, b] = name.split(" vs. ");
-  assert.strictEqual(alphanumericalCompareFn(a, b), expected);
-};
-
-test("alphabetical", async (t) => {
-  await t.test("abc vs. abc", expect(0));
-  await t.test("abc vs. cba", expect(-1));
-  await t.test("cba vs. abc", expect(1));
+describe("alphabetical", () => {
+  test.each([
+    ["abc", "abc", 0],
+    ["abc", "cba", -1],
+    ["cba", "abc", 1],
+  ])("%s vs. %s", (a, b, expected) => {
+    expect(alphanumericalCompareFn(a, b)).toBe(expected);
+  });
 });
 
-test("numerical", async (t) => {
-  await t.test("0 vs. 0", expect(0));
-  await t.test("1 vs. 1", expect(0));
-  await t.test("1 vs. 10", expect(-1));
-  await t.test("10 vs. 1", expect(1));
-  await t.test("1 vs. 11", expect(-1));
-  await t.test("11 vs. 1", expect(1));
-  await t.test("2 vs. 10", expect(-1));
-  await t.test("10 vs. 2", expect(1));
+describe("numerical", () => {
+  test.each([
+    ["0", "0", 0],
+    ["1", "1", 0],
+    ["1", "10", -1],
+    ["10", "1", 1],
+    ["1", "11", -1],
+    ["11", "1", 1],
+    ["2", "10", -1],
+    ["10", "2", 1],
+  ])("%s vs. %s", (a, b, expected) => {
+    expect(alphanumericalCompareFn(a, b)).toBe(expected);
+  });
 });
 
-test("alphanumerical", async (t) => {
-  await t.test("abc123 vs. abc123", expect(0));
-  await t.test("abc123 vs. 123abc", expect(-1));
-  await t.test("123abc vs. abc123", expect(1));
-  await t.test("a1b2c3 vs. a1b2c3", expect(0));
-  await t.test("a2 vs. a10", expect(-1));
-  await t.test("a10 vs. a2", expect(1));
-  await t.test("1ab vs. 1ba", expect(-1));
-  await t.test("1ba vs. 1ab", expect(1));
+describe("alphanumerical", () => {
+  test.each([
+    ["abc123", "abc123", 0],
+    ["abc123", "123abc", -1],
+    ["123abc", "abc123", 1],
+    ["a1b2c3", "a1b2c3", 0],
+    ["a2", "a10", -1],
+    ["a10", "a2", 1],
+    ["1ab", "1ba", -1],
+    ["1ba", "1ab", 1],
+  ])("%s vs. %s", (a, b, expected) => {
+    expect(alphanumericalCompareFn(a, b)).toBe(expected);
+  });
 });

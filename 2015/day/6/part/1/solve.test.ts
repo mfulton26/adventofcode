@@ -1,11 +1,11 @@
-import assert from "node:assert/strict";
-import { test, type TestContext } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
-const expect = <Expected>(expected: Expected) => ({ name: input }: TestContext) => {
-  assert.equal(solve(input), expected);
-};
-
-test("turn on 0,0 through 999,999", expect(1000000));
-test("toggle 0,0 through 999,0", expect(1000));
-test("turn off 499,499 through 500,500", expect(0));
+test.each([
+  ["turn on 0,0 through 999,999", 1000000],
+  ["toggle 0,0 through 999,0", 1000],
+  ["turn off 499,499 through 500,500", 0],
+])("%s", (input, expected) => {
+  expect(solve(input)).toBe(expected);
+});

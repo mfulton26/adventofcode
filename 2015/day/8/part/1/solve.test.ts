@@ -1,15 +1,15 @@
-import assert from "node:assert/strict";
-import { test, type TestContext } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
-const expect = <Expected>(expected: Expected) => ({ name: input }: TestContext) => {
-  assert.equal(solve(input), expected);
-};
-
-test('""', expect(2 - 0));
-test('"abc"', expect(5 - 3));
-test('"aaa\\"aaa"', expect(10 - 7));
-test('"\\x27"', expect(6 - 1));
+test.each([
+  ['""', 2 - 0],
+  ['"abc"', 5 - 3],
+  ['"aaa\\"aaa"', 10 - 7],
+  ['"\\x27"', 6 - 1],
+])("%s", (input, expected) => {
+  expect(solve(input)).toBe(expected);
+});
 
 test("example", () => {
   const input = `\
@@ -18,5 +18,5 @@ test("example", () => {
 "aaa\\"aaa"
 "\\x27"`;
 
-  assert.equal(solve(input), 12);
+  expect(solve(input)).toBe(12);
 });

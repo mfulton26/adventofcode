@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
 test("example", () => {
@@ -20,5 +20,5 @@ lgvd: ljgn * ptdq
 drzm: hmdt - zczc
 hmdt: 32`;
 
-  assert.deepEqual(solve(input), 152);
+  expect(solve(input)).toStrictEqual(152);
 });

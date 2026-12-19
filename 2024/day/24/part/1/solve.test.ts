@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
 test("example", () => {
@@ -15,7 +15,7 @@ x00 AND y00 -> z00
 x01 XOR y01 -> z01
 x02 OR y02 -> z02`;
 
-  assert.equal(solve(input), 4);
+  expect(solve(input)).toBe(4);
 });
 
 test("larger example", () => {
@@ -68,5 +68,5 @@ hwm AND bqk -> z03
 tgd XOR rvg -> z12
 tnw OR pbm -> gnj`;
 
-  assert.equal(solve(input), 2024);
+  expect(solve(input)).toBe(2024);
 });

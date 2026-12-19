@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
 test("example", () => {
@@ -12,5 +12,5 @@ fguij
 axcye
 wvxyz `;
 
-  assert.equal(solve(input), "fgij");
+  expect(solve(input)).toBe("fgij");
 });

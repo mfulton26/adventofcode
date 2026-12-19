@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
 test("example", () => {
@@ -7,5 +7,5 @@ test("example", () => {
 Time:      7  15   30
 Distance:  9  40  200`;
 
-  assert.equal(solve(input), 288);
+  expect(solve(input)).toBe(288);
 });

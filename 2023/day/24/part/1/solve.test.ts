@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
 test("example", () => {
@@ -10,5 +10,5 @@ test("example", () => {
 12, 31, 28 @ -1, -2, -1
 20, 19, 15 @  1, -5, -3`;
 
-  assert.equal(solve(input, { min: 7, max: 27 }), 2);
+  expect(solve(input, { min: 7, max: 27 })).toBe(2);
 });

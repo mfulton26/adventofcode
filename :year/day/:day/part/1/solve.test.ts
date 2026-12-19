@@ -1,10 +1,10 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
 test("example", () => {
   const input = `\
 `;
 
-  assert.deepEqual(solve(input), undefined);
+  expect(solve(input)).toStrictEqual(undefined);
 });

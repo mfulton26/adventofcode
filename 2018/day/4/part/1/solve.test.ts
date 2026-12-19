@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
 test("example", () => {
@@ -22,5 +22,5 @@ test("example", () => {
 [1518-11-05 00:45] falls asleep
 [1518-11-05 00:55] wakes up`;
 
-  assert.equal(solve(input), 240);
+  expect(solve(input)).toBe(240);
 });

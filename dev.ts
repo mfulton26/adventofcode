@@ -1,18 +1,41 @@
-import { build } from "esbuild";
-import { lstat } from 'node:fs/promises';
-import { createServer } from 'node:http';
-import { join } from 'node:path';
+import { lstat } from "node:fs/promises";
+import { createServer } from "node:http";
+import { join } from "node:path";
 
-const solveCode = await (async () => {
-  const { outputFiles: [{ text: code }] } = await build({
-    entryPoints: ["./www/solve.ts"],
-    bundle: true,
-    write: false,
-    format: "esm",
+import { build } from "vite-plus";
+
+async function bundleEntry(entry: string): Promise<string> {
+  const result = await build({
+    configFile: false,
+    logLevel: "silent",
+    build: {
+      write: false,
+      minify: false,
+      target: "esnext",
+      lib: {
+        entry,
+        formats: ["es"],
+        fileName: () => "solve.js",
+      },
+      rolldownOptions: {
+        output: {
+          codeSplitting: false,
+        },
+      },
+    },
   });
-  return code.replace(/^const\s+importMeta\s*=\s*\{$[\s\S]*?^\};$\s*?^/m, "")
-    .replaceAll(/\bimportMeta\b/g, "import.meta");
-})();
+  const output = Array.isArray(result) ? result[0] : result;
+  if (!("output" in output)) {
+    throw new Error(`Expected RollupOutput for ${entry}`);
+  }
+  const chunk = output.output.find((item) => item.type === "chunk");
+  if (!chunk) {
+    throw new Error(`No output chunk produced for ${entry}`);
+  }
+  return chunk.code;
+}
+
+const solveCode = await bundleEntry(join(import.meta.dirname, "www/solve.ts"));
 
 const unimplementedSolveCode = /* JavaScript */ `\
 export default function solve() { throw new Error("unimplemented"); }
@@ -22,18 +45,18 @@ type PromiseOrNot<T> = Promise<T> | T;
 
 const urlPatterns = new Map<
   URLPattern,
-  (result: URLPatternResult) => PromiseOrNot<
-    | Record<string, (result: URLPatternResult) => PromiseOrNot<BodyInit>>
-    | null
-  >
+  (
+    result: URLPatternResult,
+  ) => PromiseOrNot<Record<string, (result: URLPatternResult) => PromiseOrNot<BodyInit>> | null>
 >()
-  .set(
-    new URLPattern({ pathname: "/solve.js" }),
-    () => ({ GET: () => solveCode }),
-  )
+  .set(new URLPattern({ pathname: "/solve.js" }), () => ({ GET: () => solveCode }))
   .set(
     new URLPattern({ pathname: "/:year/day/:day/part/:part/solve.js" }),
-    async ({ pathname: { groups: { year, day, part } } }) => {
+    async ({
+      pathname: {
+        groups: { year, day, part },
+      },
+    }) => {
       const path = `./${year}/day/${day}/part/${part}/solve.ts`;
       try {
         await lstat(path);
@@ -41,31 +64,21 @@ const urlPatterns = new Map<
         return null;
       }
       return {
-        GET: async () => {
-          const root = join(import.meta.dirname, path);
-          const { outputFiles: [{ text: code }] } = await build({
-            entryPoints: [root.toString()],
-            bundle: true,
-            write: false,
-            format: "esm",
-          });
-          return code;
-        },
+        GET: () => bundleEntry(join(import.meta.dirname, path)),
       };
     },
   );
 
 const server = createServer(async (req, res) => {
   try {
+    const baseURL = `http://${req.headers.host ?? "localhost"}`;
     for (const [urlPattern, createResource] of urlPatterns) {
-      const result = urlPattern.exec(req.url);
+      const result = urlPattern.exec(req.url ?? "/", baseURL);
       if (result === null) continue;
       const resource = await createResource(result);
       const headers = {
         "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Methods": resource
-          ? Object.keys(resource).join()
-          : "GET,OPTIONS",
+        "Access-Control-Allow-Methods": resource ? Object.keys(resource).join() : "GET,OPTIONS",
         "Content-Type": "text/javascript",
       };
       if (resource === null) {
@@ -89,7 +102,10 @@ const server = createServer(async (req, res) => {
       res.end(await handler(result));
       return;
     }
-    res.writeHead(404, "Not Found", { "Content-Type": "text/plain" });
+    res.writeHead(404, "Not Found", {
+      "Access-Control-Allow-Origin": "*",
+      "Content-Type": "text/plain",
+    });
     res.end("Not Found");
     return;
   } catch (e) {
@@ -106,6 +122,6 @@ const server = createServer(async (req, res) => {
 
 server.listen(3000, () => {
   const addr = server.address();
-  const port = typeof addr === 'string' ? addr : addr?.port;
+  const port = typeof addr === "string" ? addr : addr?.port;
   console.log(`import("http://localhost:${port}/solve.js");`);
 });

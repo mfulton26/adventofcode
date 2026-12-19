@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
 test("example", () => {
@@ -38,5 +38,5 @@ humidity-to-location map:
 60 56 37
 56 93 4`;
 
-  assert.equal(solve(input), 46);
+  expect(solve(input)).toBe(46);
 });

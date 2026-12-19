@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import { createSignals, parseInstructions } from "./solve.ts";
 
 test("example", () => {
@@ -21,15 +21,15 @@ NOT y -> i`;
       .map((key) => [key, signals.get(key)]),
   );
   const expected = {
-    "d": 72,
-    "e": 507,
-    "f": 492,
-    "g": 114,
-    "h": 65412,
-    "i": 65079,
-    "x": 123,
-    "y": 456,
+    d: 72,
+    e: 507,
+    f: 492,
+    g: 114,
+    h: 65412,
+    i: 65079,
+    x: 123,
+    y: 456,
   };
 
-  assert.deepEqual(actual, expected);
+  expect(actual).toStrictEqual(expected);
 });

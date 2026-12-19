@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import { findSavedTimeCountsByCheating, parseTrack } from "./solve.ts";
 
 test("example", () => {
@@ -22,8 +22,7 @@ test("example", () => {
 
   const track = parseTrack(input);
 
-  assert.deepEqual(
-    findSavedTimeCountsByCheating(track, { min: 50 }),
+  expect(findSavedTimeCountsByCheating(track, { min: 50 })).toStrictEqual(
     new Map([
       [50, 32],
       [52, 31],

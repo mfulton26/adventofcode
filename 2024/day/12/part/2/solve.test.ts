@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
 test("first example", () => {
@@ -9,7 +9,7 @@ BBCD
 BBCC
 EEEC`;
 
-  assert.equal(solve(input), 80);
+  expect(solve(input)).toBe(80);
 });
 
 test("second example", () => {
@@ -20,7 +20,7 @@ OOOOO
 OXOXO
 OOOOO`;
 
-  assert.equal(solve(input), 436);
+  expect(solve(input)).toBe(436);
 });
 
 test("E-shaped region example", () => {
@@ -31,7 +31,7 @@ EEEEE
 EXXXX
 EEEEE`;
 
-  assert.equal(solve(input), 236);
+  expect(solve(input)).toBe(236);
 });
 
 test("nested example", () => {
@@ -43,7 +43,7 @@ ABBAAA
 ABBAAA
 AAAAAA`;
 
-  assert.equal(solve(input), 368);
+  expect(solve(input)).toBe(368);
 });
 
 test("larger example", () => {
@@ -59,5 +59,5 @@ MIIIIIJJEE
 MIIISIJEEE
 MMMISSJEEE`;
 
-  assert.equal(solve(input), 1206);
+  expect(solve(input)).toBe(1206);
 });

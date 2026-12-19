@@ -1,10 +1,10 @@
-import assert from "node:assert/strict";
-import { test, type TestContext } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
-const expect = <Expected>(expected: Expected) => ({ name: input }: TestContext) => {
-  assert.equal(solve(input), expected);
-};
-
-test("2x3x4", expect(34));
-test("1x1x10", expect(14));
+test.each([
+  ["2x3x4", 34],
+  ["1x1x10", 14],
+])("%s", (input, expected) => {
+  expect(solve(input)).toBe(expected);
+});

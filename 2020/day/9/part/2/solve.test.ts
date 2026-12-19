@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
 test("example", () => {
@@ -25,5 +25,5 @@ test("example", () => {
 309
 576`;
 
-  assert.equal(solve(input, { "preambleLength": 5 }), 62);
+  expect(solve(input, { preambleLength: 5 })).toBe(62);
 });

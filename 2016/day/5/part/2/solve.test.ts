@@ -1,7 +1,7 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
 test("example", () => {
-  assert.equal(solve("abc"), "05ace8e3");
+  expect(solve("abc")).toBe("05ace8e3");
 });

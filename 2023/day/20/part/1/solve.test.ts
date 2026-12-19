@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
 test("example 1", () => {
@@ -10,7 +10,7 @@ broadcaster -> a, b, c
 %c -> inv
 &inv -> a`;
 
-  assert.equal(solve(input), 32000000);
+  expect(solve(input)).toBe(32000000);
 });
 
 test("example 2", () => {
@@ -21,5 +21,5 @@ broadcaster -> a
 %b -> con
 &con -> output`;
 
-  assert.equal(solve(input), 11687500);
+  expect(solve(input)).toBe(11687500);
 });

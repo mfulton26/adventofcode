@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
 test("example", () => {
@@ -26,5 +26,5 @@ test("example", () => {
 fold along y=7
 fold along x=5`;
 
-  assert.equal(solve(input), 17);
+  expect(solve(input)).toBe(17);
 });

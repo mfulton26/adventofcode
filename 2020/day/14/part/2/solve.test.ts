@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
 test("example", () => {
@@ -9,5 +9,5 @@ mem[42] = 100
 mask = 00000000000000000000000000000000X0XX
 mem[26] = 1`;
 
-  assert.equal(solve(input), 208);
+  expect(solve(input)).toBe(208);
 });

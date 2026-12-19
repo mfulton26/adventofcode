@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
 test("example", () => {
@@ -24,5 +24,5 @@ test("example", () => {
 22 11 13  6  5
  2  0 12  3  7`;
 
-  assert.equal(solve(input), 4512);
+  expect(solve(input)).toBe(4512);
 });

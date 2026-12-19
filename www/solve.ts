@@ -7,9 +7,7 @@ const dotLetterParsing = searchParams.get("dotLetterParsing") !== "false";
 const pageURLPattern = new URLPattern({ pathname: "/:year/day/:day/*?" });
 const result = pageURLPattern.exec(location);
 if (!result) {
-  throw new Error(
-    "current document is not recognized as a puzzle page or input page",
-  );
+  throw new Error("current document is not recognized as a puzzle page or input page");
 }
 const { year, day } = result.pathname.groups as { year: string; day: string };
 const selectedParts = parts.length > 0 ? parts : day === "25" ? ["1"] : ["1", "2"];
@@ -37,10 +35,8 @@ async function solvePart(
   input: string,
   { dotLetterParsing = true } = {},
 ) {
-  const moduleName = new URL(
-    `./${year}/day/${day}/part/${part}/solve.js`,
-    import.meta.url,
-  ).toString();
+  const modulePath = `./${year}/day/${day}/part/${part}/solve.js`;
+  const moduleName = new URL(modulePath, import.meta.url).toString();
   console.group(`Part ${part}`);
   try {
     const solve = await getSolveFn(moduleName);

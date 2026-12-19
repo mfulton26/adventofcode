@@ -1,13 +1,13 @@
-import assert from "node:assert/strict";
-import { test, type TestContext } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
-const expect = <Expected>(expected: Expected) => ({ name: input }: TestContext) => {
-  assert.equal(solve(input), expected);
-};
-
-test("mjqjpqmgbljsphdztnvjfqwrcgsmlb", expect(19));
-test("bvwbjplbgvbhsrlpgdmjqwftvncz", expect(23));
-test("nppdvjthqldpwncqszvftbrmjlhg", expect(23));
-test("nznrnfrfntjfmvfwmzdfjlvtqnbhcprsg", expect(29));
-test("zcfzfwzzqfrljwzlrfnpqdbhtmscgvjw", expect(26));
+test.each([
+  ["mjqjpqmgbljsphdztnvjfqwrcgsmlb", 19],
+  ["bvwbjplbgvbhsrlpgdmjqwftvncz", 23],
+  ["nppdvjthqldpwncqszvftbrmjlhg", 23],
+  ["nznrnfrfntjfmvfwmzdfjlvtqnbhcprsg", 29],
+  ["zcfzfwzzqfrljwzlrfnpqdbhtmscgvjw", 26],
+])("%s", (input, expected) => {
+  expect(solve(input)).toBe(expected);
+});

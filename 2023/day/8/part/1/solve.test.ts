@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
 test("example RL", () => {
@@ -14,7 +14,7 @@ EEE = (EEE, EEE)
 GGG = (GGG, GGG)
 ZZZ = (ZZZ, ZZZ)`;
 
-  assert.equal(solve(input), 2);
+  expect(solve(input)).toBe(2);
 });
 
 test("example LLR", () => {
@@ -25,5 +25,5 @@ AAA = (BBB, BBB)
 BBB = (AAA, ZZZ)
 ZZZ = (ZZZ, ZZZ)`;
 
-  assert.equal(solve(input), 6);
+  expect(solve(input)).toBe(6);
 });

@@ -1,10 +1,10 @@
-import assert from "node:assert/strict";
-import { test, type TestContext } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
-const expect = (expected: number, { rows }: { rows: number }) => ({ name: input }: TestContext) => {
-  assert.equal(solve(input, { rows }), expected);
-};
-
-test("..^^.", expect(6, { rows: 3 }));
-test(".^^.^.^^^^", expect(38, { rows: 10 }));
+test.each([
+  ["..^^.", 3, 6],
+  [".^^.^.^^^^", 10, 38],
+])("%s (%i rows)", (input, rows, expected) => {
+  expect(solve(input, { rows })).toBe(expected);
+});

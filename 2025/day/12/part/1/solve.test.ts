@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
 test("example", () => {
@@ -40,5 +40,5 @@ test("example", () => {
 
   // the expected value should be 2 but I didn't implement actual packing logic
   // checking area is sufficient for the actual puzzle input
-  assert.equal(solve(input), 3);
+  expect(solve(input)).toBe(3);
 });

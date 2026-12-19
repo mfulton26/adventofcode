@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import { exec } from "./solve.ts";
 
 test("example", () => {
@@ -9,5 +9,5 @@ jio a, +2
 tpl a
 inc a`;
 
-  assert.deepEqual(exec(input), { a: 2, b: 0 });
+  expect(exec(input)).toStrictEqual({ a: 2, b: 0 });
 });

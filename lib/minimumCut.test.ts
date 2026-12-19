@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import minimumCutEdges from "#lib/minimumCut.ts";
 
 test("returns both directions of a minimum cut", () => {
@@ -13,5 +13,8 @@ test("returns both directions of a minimum cut", () => {
     ["c", "d"],
     ["d", "c"],
   ] as const;
-  assert.deepEqual(minimumCutEdges(edges), [["c", "d"], ["d", "c"]]);
+  expect(minimumCutEdges(edges)).toStrictEqual([
+    ["c", "d"],
+    ["d", "c"],
+  ]);
 });

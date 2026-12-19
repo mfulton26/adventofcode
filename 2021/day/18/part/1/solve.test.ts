@@ -1,17 +1,17 @@
-import assert from "node:assert/strict";
-import { test, type TestContext } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
-const expect = <Expected>(expected: Expected) => ({ name: input }: TestContext) => {
-  assert.equal(solve(input), expected);
-};
-
-test("[[1,2],[[3,4],5]]", expect(143));
-test("[[[[0,7],4],[[7,8],[6,0]]],[8,1]]", expect(1384));
-test("[[[[1,1],[2,2]],[3,3]],[4,4]]", expect(445));
-test("[[[[3,0],[5,3]],[4,4]],[5,5]]", expect(791));
-test("[[[[5,0],[7,4]],[5,5]],[6,6]]", expect(1137));
-test("[[[[8,7],[7,7]],[[8,6],[7,7]]],[[[0,7],[6,6]],[8,7]]]", expect(3488));
+test.each([
+  ["[[1,2],[[3,4],5]]", 143],
+  ["[[[[0,7],4],[[7,8],[6,0]]],[8,1]]", 1384],
+  ["[[[[1,1],[2,2]],[3,3]],[4,4]]", 445],
+  ["[[[[3,0],[5,3]],[4,4]],[5,5]]", 791],
+  ["[[[[5,0],[7,4]],[5,5]],[6,6]]", 1137],
+  ["[[[[8,7],[7,7]],[[8,6],[7,7]]],[[[0,7],[6,6]],[8,7]]]", 3488],
+])("%s", (input, expected) => {
+  expect(solve(input)).toBe(expected);
+});
 
 test("example", () => {
   const input = `\
@@ -26,5 +26,5 @@ test("example", () => {
 [[2,[[7,7],7]],[[5,8],[[9,3],[0,2]]]]
 [[[[5,2],5],[8,[3,7]]],[[5,[7,5]],[4,4]]]`;
 
-  assert.equal(solve(input), 4140);
+  expect(solve(input)).toBe(4140);
 });

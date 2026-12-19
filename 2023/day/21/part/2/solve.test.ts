@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
-import { test, type TestContext } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
 const input = `\
@@ -16,15 +16,15 @@ const input = `\
 ...........`;
 
 /* couldn't get tests to work */
-const expect = (expected: number) => ({ name }: TestContext) => {
+test.skip.each([
+  ["6", 16],
+  ["10", 50],
+  ["50", 1594],
+  ["100", 6536],
+  ["500", 167004],
+  ["1000", 668697],
+  ["5000", 16733044],
+])("%s", (name, expected) => {
   const steps = +name;
-  assert.equal(solve(input, { steps }), expected);
-};
-
-test.skip("6", expect(16));
-test.skip("10", expect(50));
-test.skip("50", expect(1594));
-test.skip("100", expect(6536));
-test.skip("500", expect(167004));
-test.skip("1000", expect(668697));
-test.skip("5000", expect(16733044));
+  expect(solve(input, { steps })).toBe(expected);
+});

@@ -1,8 +1,11 @@
-import assert from "node:assert/strict";
-import { test, type TestContext } from "node:test";
+import { expect, test } from "vite-plus/test";
+
 import solve from "./solve.ts";
 
-const expect = (expected: number) => ({ name: molecule }: TestContext) => {
+test.each([
+  ["HOH", 3],
+  ["HOHOHO", 6],
+])("%s", (molecule, expected) => {
   const input = `\
 e => H
 e => O
@@ -12,8 +15,5 @@ O => HH
 
 ${molecule}`;
 
-  assert.equal(solve(input), expected);
-};
-
-test("HOH", expect(3));
-test("HOHOHO", expect(6));
+  expect(solve(input)).toBe(expected);
+});
