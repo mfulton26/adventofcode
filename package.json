@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "node dev.ts",
-    "generate": "cp -r :year/day/:day",
+    "generate": "cp -r [year]/[day]",
     "solve": "node bin/aoc.ts solve",
     "prepare": "vp config"
   },
