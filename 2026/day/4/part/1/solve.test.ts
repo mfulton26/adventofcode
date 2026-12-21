@@ -1,0 +1,14 @@
+import { expect, test } from "vite-plus/test";
+
+import solve from "./solve.ts";
+
+test("example", () => {
+  const input = `\
+rgbrgbrgbr
+?rv
+o??v???y
+??bg?v??
+??b?????
+???`;
+  expect(solve(input)).toBe(16);
+});
